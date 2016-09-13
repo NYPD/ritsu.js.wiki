@@ -1,1 +1,1 @@
-TODO
+By itself ritsu.js is set with some default configuration, meaning it's good to go from the get-go. 
