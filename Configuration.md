@@ -35,3 +35,8 @@ The 'has-error' class is placed at different locations in the HTML and the optio
 * default: `true`
 
 When calling the `ritsu.validate()` method, invalid input fields will have the `has-error` class automatically applied to it or the parent form-group if using `useBootstrap3Stlying: true`. If set to false nothing will be marked and will have to be called manually using `ritsu.markInvalidFields()`
+
+### autoShowErrorMessages
+* default: `false`
+
+When calling the `ritsu.validate()` method, invalid input fields will have an error message automatically applied to it if set to true. By default it is set to false, meaning the `ritsu.showErrorMessages()` method will have to be called manually.
