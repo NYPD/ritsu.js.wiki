@@ -34,3 +34,20 @@ When calling the `ritsu.validate()` method, invalid input fields will have the `
 * default: `false`
 
 When calling the `ritsu.validate()` method, invalid input fields will have an error message automatically applied to it if set to true. By default it is set to false, meaning the `ritsu.showErrorMessages()` method will have to be called manually.
+
+## Example Configurations
+
+### Default Configuration
+
+``` javascript
+//top lel
+```
+
+### Bootstrap 3 Styling and Auto Error Messages
+``` javascript
+ritsu.initialize({
+  useBootstrap3Stlying: true,
+  autoShowErrorMessages: true
+});
+```
+
