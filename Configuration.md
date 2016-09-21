@@ -40,7 +40,7 @@ When calling the `ritsu.validate()` method, invalid input fields will have an er
 ### Default Configuration
 
 ``` javascript
-//top lel
+//We don't need no default configuration - Pink Floyd
 ```
 
 ### Bootstrap 3 Styling and Auto Error Messages
