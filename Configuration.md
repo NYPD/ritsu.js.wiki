@@ -16,17 +16,17 @@ ritsu.initialize({
 ``` 
 ``` HTML
 <div class="form-group has-error">
-  <label class="control-label" for="input1">Input 1</label>
-  <input type="text" class="form-control numeric numeric-whole" id="input1">
+  <label class="control-label" for="invalid-input">Invalid Input</label>
+  <input type="text" class="form-control numeric numeric-whole" id="invalid-input">
   <span class="help-block">Please enter a whole number</span>
 </div>
 ```
 
 ##### Without Bootstrap 3 styling
 ``` HTML
-<label class="control-label" for="input1">Input 1</label>
-<input type="text" class="form-control numeric numeric-whole has-error" id="input1">
-<label class="error-label" for="input1">Please enter a whole number</label>
+<label class="control-label" for="invalid-input">Invalid Input</label>
+<input type="text" class="form-control numeric numeric-whole has-error" id="invalid-input">
+<label class="error-label" for="invalid-input">Please enter a whole number</label>
 ```
 
 The 'has-error' class is placed at different locations in the HTML and the optional error message is either appended as a `help-block` span or a `error-label` label.
