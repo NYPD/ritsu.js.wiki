@@ -18,8 +18,8 @@ For example, suppose a 'numeric-whole' input was invalid:
 ```
 ##### Without Bootstrap 3 styling
 ``` HTML
-<label class="control-label" for="invalid-input">Invalid Input</label>
-<input type="text" class="form-control numeric numeric-whole has-error" id="invalid-input">
+<label for="invalid-input">Invalid Input</label>
+<input type="text" class="numeric numeric-whole has-error" id="invalid-input">
 <label class="error-label" for="invalid-input">Please enter a whole number</label>
 ```
 
