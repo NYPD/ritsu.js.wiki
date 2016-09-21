@@ -9,11 +9,6 @@ Specify whether ritsu.js should add error classes and messages directly to the i
 For example, suppose a 'numeric-whole' input was invalid:
 
 ##### With Bootstrap 3 styling
-``` javascript
-ritsu.initialize({
-  useBootstrap3Stlying: true
-});
-``` 
 ``` HTML
 <div class="form-group has-error">
   <label class="control-label" for="invalid-input">Invalid Input</label>
@@ -21,7 +16,6 @@ ritsu.initialize({
   <span class="help-block">Please enter a whole number</span>
 </div>
 ```
-
 ##### Without Bootstrap 3 styling
 ``` HTML
 <label class="control-label" for="invalid-input">Invalid Input</label>
