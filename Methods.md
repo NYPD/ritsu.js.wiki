@@ -24,7 +24,7 @@ ritsu.initialize({
 
 This signature does not accept any arguments.
 
-### _.storeInitialFormValues($selector)_ [<sub><sup>_added in v0.1.0_</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+### _.storeInitialFormValues($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 **Parameter:** $selector <br>
 **Type:** jQuery/zepto object <br>
