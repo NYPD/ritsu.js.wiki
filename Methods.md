@@ -92,3 +92,22 @@ An extra step must potentially be done when comparing inputs of `type="file"`. I
   * The UNIX epoch timestamp of when the file was last modified
 
 Failure to provide this data attribute in this particular scenario will result in ritsu.js flagging this input as dirty when in reality it might have never changed.
+
+### Example:
+```html
+<form id="user-form">
+  <input class="numeric numeric-whole" type="text" value="50">
+</form>
+```
+```javascript
+var $userFormInputs = $('#user-form input');
+
+//The value "50" will be stored
+ritsu.storeInitialFormValues($userFormInputs);
+
+var formIsDirty = ritsu.isFormDirty($userFormInputs); //This is false
+
+$userFormInputs.val(51);//Value changed in input
+
+var isFormDirtyNow = ritsu.isFormDirty($userFormInputs); //This is true
+```
