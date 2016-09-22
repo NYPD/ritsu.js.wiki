@@ -1,8 +1,7 @@
 # .initialize()
 > returns the `ritsu` object itself
 
-### _.initialize(options)_ [_added in v0.1.0_](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0) 
-
+### _.initialize(options)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0) 
 **Parameter:** options <br>
 **Type:** Plain javascript Object <br>
 **Description:** A set of key/value pairs that configure ritsu.js
@@ -21,11 +20,11 @@ ritsu.initialize({
 # .storeInitialFormValues()
 > returns the `ritsu` object itself
 
-### _.storeInitialFormValues()_ [_added in v0.1.0_](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0) 
+### _.storeInitialFormValues()_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0) 
 
 This signature does not accept any arguments.
 
-### _.storeInitialFormValues($selector)_ [_added in v0.1.0_](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+### _.storeInitialFormValues($selector)_ [<sub><sup>_added in v0.1.0_</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 **Parameter:** $selector <br>
 **Type:** jQuery/zepto object <br>
@@ -62,11 +61,11 @@ ritsu.storeInitialFormValues($userFormInputs);
 # .isFormDirty()
 > returns a javascript `boolean`
 
-### _.isFormDirty()_ [_added in v0.1.0_](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+### _.isFormDirty()_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 This signature does not accept any arguments.
 
-### _.isFormDirty($selector)_ [_added in v0.1.0_](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+### _.isFormDirty($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 **Parameter:** $selector <br>
 **Type:** jQuery/zepto object <br>
