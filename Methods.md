@@ -111,3 +111,6 @@ $userFormInputs.val(51);//Value changed in input
 
 var isFormDirtyNow = ritsu.isFormDirty($userFormInputs); //This is true
 ```
+
+# .validate()
+> returns a javascript `boolean`
