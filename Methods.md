@@ -7,9 +7,9 @@
 **Type:** Plain javascript Object <br>
 
 
-|Parameter |Type             | Desc                   |
-| ---------| --------------- | ----                   |
-| options  | Plain JS Object | A set of key/value pairs that configure ritsu.js|
+| Parameter | Type            | Desc                                                |
+| --------- | --------------- | --------------------------------------------------- |
+| options   | Plain JS Object | A set of key/value pairs that configure ritsu.js    |
 
 
 
