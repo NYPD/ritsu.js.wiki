@@ -1,12 +1,18 @@
 # .initialize()
 
-### _.initialize(options)_   <span style="float: right;">dfdf</span>
+### _.initialize(options)_
 
+**Version added:** 0.1.0 <br>
 **Parameter:** options <br>
 **Type:** Plain javascript Object <br>
 
 
-A set of key/value pairs that configure ritsu.js
+|Parameter |Type             | Desc                   |
+| ---------| --------------- | ----                   |
+| options  | Plain JS Object | A set of key/value pairs that configure ritsu.js|
+
+
+
 
 
 
