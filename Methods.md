@@ -2,28 +2,23 @@
 
 ### _.initialize(options)_
 
-**Version added:** 0.1.0 <br>
-**Parameter:** options <br>
-**Type:** Plain javascript Object <br>
+**Version added:** [0.1.0](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0) 
 
-
-| Parameter | Type            | Desc                                                |
+| Parameter | Type            | Description                                         |
 | --------- | --------------- | --------------------------------------------------- |
 | options   | Plain JS Object | A set of key/value pairs that configure ritsu.js    |
 
 
+# .storeInitialFormValues()
 
+### _.storeInitialFormValues()_ [0.1.0](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0) 
 
+This signature does not accept any arguments.
 
+### _.storeInitialFormValues($selector)_
+**Version added:** [0.1.0](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0) 
 
-# .storeInitialFormValues(
-<dl>
-  <dt>.storeInitialFormValues()</dt>
-  <dd>This signature does not accept any arguments.</dd>
-
-  <dt>.storeInitialFormValues($selector)</dt>
-  <dd>
-    <span>Type: jQuery object</span> <br>
-    <span>A jQuery object containing the form elements you wish to store the initial values for.</span>
-  </dd>
-</dl>
+| Parameter | Type            | Description                                         |
+| --------- | --------------- | --------------------------------------------------- |
+| $selector | jQuery object   | A jQuery object containing form elements            |  
+   
