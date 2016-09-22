@@ -14,6 +14,8 @@ For more information check out the [Configuration](https://github.com/NYPD/ritsu
 
 This signature does not accept any arguments.
 
+When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using: `$('input, textarea, select')`.
+
 ### _.storeInitialFormValues($selector)_ [v0.1.0](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0) 
 
 | Parameter | Type            | Description                                         |
