@@ -4,10 +4,9 @@
 
 **Parameter:** options <br>
 **Type:** Plain javascript Object <br>
+**Description:** A set of key/value pairs that configure ritsu.js.
 
-A set of key/value pairs that configure ritsu.js.
-
-
+For more information check out the [Configuration](https://github.com/NYPD/ritsu.js/wiki/Configuration) page.
 
 # .storeInitialFormValues()
 
