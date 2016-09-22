@@ -1,13 +1,16 @@
-## .initialize()
-<dl>
-  <dt>.initialize(options)</dt>
-  <dd>
-    <span>Type: Javascript Object</span> <br>
-    <span>A set of key/value pairs that configure ritsu.js</span>
-  </dd>
-</dl>
+# .initialize()
 
-## .storeInitialFormValues(
+**_.initialize(options)_** <br>
+
+**Parameter:** options <br>
+**Type:** Javascript Object <br>
+
+
+A set of key/value pairs that configure ritsu.js
+
+
+
+# .storeInitialFormValues(
 <dl>
   <dt>.storeInitialFormValues()</dt>
   <dd>This signature does not accept any arguments.</dd>
@@ -18,5 +21,3 @@
     <span>A jQuery object containing the form elements you wish to store the initial values for.</span>
   </dd>
 </dl>
-
----
