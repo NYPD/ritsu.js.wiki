@@ -14,7 +14,17 @@ For more information check out the [Configuration](https://github.com/NYPD/ritsu
 
 This signature does not accept any arguments.
 
-When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using: `$('input, textarea, select')`.
+When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using:
+```javascript
+$('input, textarea, select')
+```
+It will then loop through all the elements to store all the current values of the particular element. If the element is of `type="radio"` or `type="checkbox"`, ritsu.js will store the current state of it (if it currently selected/checked). If the input is of `type="file"` it insteads stores a simple file hash of `file name + file size + file last modified`. 
+
+For example: `"cool-beans.png15231474375802413"`
+
+So the above example is a file name of "cool-beans.png" with a size of 1523 bytes and UNIX epoch timestamp of 1474375802413 milliseconds. If there is no file attached to the file input the file has will simple be `""`. To make sure this initial value for a file input matches at later time, make sure you set up the `data-simple-file-hash` attribute as described in the  
+
+
 
 ### _.storeInitialFormValues($selector)_ [v0.1.0](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0) 
 
