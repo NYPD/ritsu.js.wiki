@@ -1,7 +1,7 @@
 # .initialize()
 > returns the `ritsu` object itself
 
-### _.initialize(options)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0) 
+### _.initialize(options)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 **Parameter:** options <br>
 **Type:** Plain javascript Object <br>
 **Description:** A set of key/value pairs that configure ritsu.js
@@ -20,7 +20,7 @@ ritsu.initialize({
 # .storeInitialFormValues()
 > returns the `ritsu` object itself
 
-### _.storeInitialFormValues()_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0) 
+### _.storeInitialFormValues()_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 This signature does not accept any arguments.
 
@@ -38,7 +38,7 @@ $('input, textarea, select')
 ```
 Otherwise it will use whatever jQuery/zepto object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
 
-It will then loop through all the elements to store all the current values of the particular element. If the element is of `type="radio"` or `type="checkbox"`, ritsu.js will store the current state of it (if it currently selected/checked). If the input is of `type="file"` it insteads stores a simple file hash of `file name + file size + file last modified`. 
+It will then loop through all the elements to store all the current values of the particular element. If the element is of `type="radio"` or `type="checkbox"`, ritsu.js will store the current state of it (if it currently selected/checked). If the input is of `type="file"` it insteads stores a simple file hash of `file name + file size + file last modified`.
 
 For example: `"cool-beans.png15231474375802413"`
 
@@ -85,7 +85,7 @@ An extra step must potentially be done when comparing inputs of `type="file"`. I
 
 * file name
   * Name of the file along with the extension e.g. "cool-beans.png"
-* file size 
+* file size
   * The size of the file in bytes
 * file last modified
   * The UNIX epoch timestamp of when the file was last modified
@@ -152,7 +152,7 @@ var validForm = ritsu.validate($userForm); // this is false
 
 HTML after validation:
 ```html
-<!-- the has-error class has been applied to the input since it did not 
+<!-- the has-error class has been applied to the input since it did not
      pass validation and `autoMarkInvalidFields` was left to true -->
 <form id="user-form">
   <input class="numeric numeric-whole has-error" type="text" value="Not a number">
@@ -180,7 +180,7 @@ $('input, textarea, select')
 ```
 Otherwise it will use whatever jQuery/zepto object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
 
-It will then loop through all the elements and either add or remove the `has-error` to each one depnsing on the results of the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method.
+It will then loop through all the elements and either add or remove the `has-error` to each one depending on the results of the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method.
 
 Keep in mind that if you are using Bootstrap 3 in your project, to turn on the `useBootstrap3Stlying` flag in the [.initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize) method so the `has-error` class gets set at the `.form-group` element instead.
 
@@ -204,7 +204,7 @@ if(!invalidForm) ritsu.markInvalidFields($userForm);
 ```
 HTML after validation:
 ```html
-<!-- the has-error class has been applied to the input since it did not 
+<!-- the has-error class has been applied to the input since it did not
      pass validation -->
 <form id="user-form">
   <input class="numeric numeric-whole has-error" type="text" value="Not a number">
@@ -214,7 +214,7 @@ HTML after validation:
 #### Using Bootstrap 3
 ```html
 <form id="user-form">
-   <div class="form-group">
+  <div class="form-group">
     <label for="user-age">Age</label>
     <input class="numeric numeric-whole" id="user-age" type="text" value="Not a number">
   </div>
@@ -234,10 +234,13 @@ if(!invalidForm) ritsu.markInvalidFields($userForm);
 ```
 HTML after validation:
 ```html
-<!-- the has-error class has been applied to the input since it did not 
+<!-- the has-error class has been applied to the form-group since it did not
      pass validation -->
 <form id="user-form">
-  <input class="numeric numeric-whole has-error" type="text" value="Not a number">
+  <div class="form-group has-error">
+    <label for="user-age">Age</label>
+    <input class="numeric numeric-whole" id="user-age" type="text" value="Not a number">
+  </div>
 </form>
 ```
 
@@ -255,3 +258,72 @@ This signature does not accept any arguments.
 **Description:** A jQuery object containing form elements
 
 ---
+
+When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using:
+```javascript
+$('input, textarea, select');
+```
+Otherwise it will use whatever jQuery/zepto object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
+
+It will then loop through all the elements appending an error message to each element depending on the results of the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method.
+
+If not using Bootstrap 3, the error message will be appended to the closest `.error-label-container` parent as a `<label>`. If there is no `.error-label-container` parent, then the immediate parent of the element is selected instead. This label will have a `for=""` atrribute if the element contains a `id=""` attribute.
+
+Keep in mind that if you are using Bootstrap 3 in your project, to turn on the `useBootstrap3Stlying` flag in the [.initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize) method a `.help-block` span gets appended instead.
+
+### Example:
+#### Non-Bootstrap
+```html
+<form id="user-form">
+  <input class="numeric numeric-whole" type="text" value="Not a number">
+</form>
+```
+```javascript
+var $userForm = $('#user-form');
+var validForm = ritsu.validate($userForm); // this is false
+
+if(!invalidForm) ritsu.showErrorMessages($userForm);
+
+```
+HTML after validation:
+```html
+<!-- the has-error class has been applied to the input since it did not
+     pass validation -->
+<form id="user-form">
+  <input class="numeric numeric-whole has-error" type="text" value="Not a number">
+  <label class="error-label">Please enter a whole number.</label>
+</form>
+```
+
+#### Using Bootstrap 3
+```html
+<form id="user-form">
+  <div class="form-group">
+    <label for="user-age">Age</label>
+    <input class="numeric numeric-whole" id="user-age" type="text" value="Not a number">
+  </div>
+</form>
+```
+```javascript
+ritsu.initialize( {
+  useBootstrap3Stlying: true
+});
+
+var $userForm = $('#user-form');
+var validForm = ritsu.validate($userForm); // this is false
+
+if(!invalidForm) ritsu.showErrorMessages($userForm);
+
+```
+HTML after validation:
+```html
+<!-- the has-error class has been applied to the form-group since it did not
+     pass validation -->
+<form id="user-form">
+  <div class="form-group has-error">
+    <label for="user-age">Age</label>
+    <input class="numeric numeric-whole" id="user-age" type="text" value="Not a number">
+    <span id="helpBlock" class="help-block">Please enter a whole number.</span>
+  </div>
+</form>
+```
