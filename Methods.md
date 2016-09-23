@@ -134,4 +134,57 @@ Otherwise it will use whatever jQuery/zepto object selector was passed into it. 
 
 It will then loop through all the elements checking to see if they pass the appropriate validation using the validation classes descibed in the [Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) page. If an element does not pass validation ritsu.js will mark that element as invalid internally. After all the elements run through validation, ritsu.js will then call [markInvalidFields()](https://github.com/NYPD/ritsu.js/wiki/Methods#markInvalidFields)  and/or [showErrorMessages()](https://github.com/NYPD/ritsu.js/wiki/Methods#showErrorMessages) depending on whether or not the `autoMarkInvalidFields` and `autoShowErrorMessages` from the [initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize) method are set to true or not.
 
-**Note:** At the moment only `input[type="text"]`, `select`, and `textarea` gets validated. New input typed in HTML are not currently supported and checkboxes/radios are not validated to make sure they are selected/checked or not.
+A boolean is returned at the very end indicating if whether the **all** the elements were valid or not.
+
+**Note:** At the moment only `input[type="text"]`, `select`, and `textarea` gets validated. New input types in HTML are not currently supported and checkboxes/radios are not validated to make sure they are selected/checked or not.
+
+### Example:
+```html
+<form id="user-form">
+  <input class="numeric numeric-whole" type="text" value="Not a number">
+</form>
+```
+```javascript
+var $userForm = $('#user-form');
+
+var validForm = ritsu.validate($userForm); // this is false
+```
+
+HTML after validation:
+```html
+<!-- the has-error class has been applied to the input since it did not 
+     pass validation and `autoMarkInvalidFields` was left to true -->
+<form id="user-form">
+  <input class="numeric numeric-whole has-error" type="text" value="Not a number">
+</form>
+```
+
+# .markInvalidFields()
+> returns the `ritsu` object itself
+
+### _.markInvalidFields()_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+
+This signature does not accept any arguments.
+
+### _.markInvalidFields($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+
+**Parameter:** $selector <br>
+**Type:** jQuery/zepto object <br>
+**Description:** A jQuery object containing form elements
+
+---
+
+# .showErrorMessages()
+> returns the `ritsu` object itself
+
+### _.showErrorMessages()_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+
+This signature does not accept any arguments.
+
+### _.showErrorMessages($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+
+**Parameter:** $selector <br>
+**Type:** jQuery/zepto object <br>
+**Description:** A jQuery object containing form elements
+
+---
