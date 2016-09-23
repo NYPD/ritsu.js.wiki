@@ -174,6 +174,73 @@ This signature does not accept any arguments.
 
 ---
 
+When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using:
+```javascript
+$('input, textarea, select')
+```
+Otherwise it will use whatever jQuery/zepto object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
+
+It will then loop through all the elements and either add or remove the `has-error` to each one depnsing on the results of the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method.
+
+Keep in mind that if you are using Bootstrap 3 in your project, to turn on the `useBootstrap3Stlying` flag in the [.initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize) method so the `has-error` class gets set at the `.form-group` element instead.
+
+### Example:
+#### Non-Bootstrap
+```html
+<form id="user-form">
+  <input class="numeric numeric-whole" type="text" value="Not a number">
+</form>
+```
+```javascript
+ritsu.initialize( {
+  autoMarkInvalidFields: false
+});
+
+var $userForm = $('#user-form');
+var validForm = ritsu.validate($userForm); // this is false
+
+if(!invalidForm) ritsu.markInvalidFields($userForm);
+
+```
+HTML after validation:
+```html
+<!-- the has-error class has been applied to the input since it did not 
+     pass validation -->
+<form id="user-form">
+  <input class="numeric numeric-whole has-error" type="text" value="Not a number">
+</form>
+```
+
+#### Using Bootstrap 3
+```html
+<form id="user-form">
+   <div class="form-group">
+    <label for="user-age">Age</label>
+    <input class="numeric numeric-whole" id="user-age" type="text" value="Not a number">
+  </div>
+</form>
+```
+```javascript
+ritsu.initialize( {
+  useBootstrap3Stlying: true,
+  autoMarkInvalidFields: false
+});
+
+var $userForm = $('#user-form');
+var validForm = ritsu.validate($userForm); // this is false
+
+if(!invalidForm) ritsu.markInvalidFields($userForm);
+
+```
+HTML after validation:
+```html
+<!-- the has-error class has been applied to the input since it did not 
+     pass validation -->
+<form id="user-form">
+  <input class="numeric numeric-whole has-error" type="text" value="Not a number">
+</form>
+```
+
 # .showErrorMessages()
 > returns the `ritsu` object itself
 
