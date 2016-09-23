@@ -36,7 +36,7 @@ When called without any arguments, ritsu.js by default selects all inputs, texta
 ```javascript
 $('input, textarea, select')
 ```
-Otherwise it will use whatever jQuery/zepto object selector was passed into it. e.g. `$(#cool-form .numeric-input)`.
+Otherwise it will use whatever jQuery/zepto object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
 
 It will then loop through all the elements to store all the current values of the particular element. If the element is of `type="radio"` or `type="checkbox"`, ritsu.js will store the current state of it (if it currently selected/checked). If the input is of `type="file"` it insteads stores a simple file hash of `file name + file size + file last modified`. 
 
@@ -77,7 +77,7 @@ When called without any arguments, ritsu.js by default selects all inputs, texta
 ```javascript
 $('input, textarea, select')
 ```
-Otherwise it will use whatever jQuery/zepto object selector was passed into it. e.g. `$(#cool-form .numeric-input)`.
+Otherwise it will use whatever jQuery/zepto object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
 
 It will then loop through all the elements checking its current value to the value previously stores using the [.storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeInitialFormValues). Remember to call that method at least once prior to calling this one or else you will get false positives. For more information on how certain types of inputs are stored see the [.storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeInitialFormValues) method.
 
@@ -113,3 +113,23 @@ var isFormDirtyNow = ritsu.isFormDirty($userFormInputs); //This is true
 
 # .validate()
 > returns a javascript `boolean`
+
+### _.validate()_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+
+This signature does not accept any arguments.
+
+### _.validate($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+
+**Parameter:** $selector <br>
+**Type:** jQuery/zepto object <br>
+**Description:** A jQuery object containing form elements
+
+---
+
+When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using:
+```javascript
+$('input, textarea, select')
+```
+Otherwise it will use whatever jQuery/zepto object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
+
+It will then loop through all the elements checking to see if they pass the appropriate validation using the validation classes descibed in the [Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) page. If an element does not pass validation ritsu.js will mark that element as invalid internally. After all the elements run through validation, ritsu.js will then call [markInvalidFields()](https://github.com/NYPD/ritsu.js/wiki/Methods#markInvalidFields)  and/or [showErrorMessages()](https://github.com/NYPD/ritsu.js/wiki/Methods#showErrorMessages) depending on whether or not the `autoMarkInvalidFields` and `autoShowErrorMessages` from the [initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize) method are set to true or not.
