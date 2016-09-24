@@ -20,7 +20,7 @@ Validation classes are separated out into two different groups: `alpha` and `num
 `alpha`<br>
 **Group Rule Class:**<br>
 `alpha-zip`<br>
-**Regec Rule:**<br>
+**Regex Rule:**<br>
 
 ```javascript
 /(^\d{5}([\s-]?\d{4})?$)|(^[ABCEGHJKLMNPRSTVXY]{1}\d{1}[A-Z]{1} ?\d{1}[A-Z]{1}\d{1}$)/
@@ -37,7 +37,7 @@ Matches all Canadian or American postal codes with different formats. For USA it
 `alpha`<br>
 **Group Rule Class:**<br>
 `alpha-only`<br>
-**Regec Rule:**<br>
+**Regex Rule:**<br>
 
 ```javascript
 /^([A-Za-z\s\.\-])+$/
@@ -54,7 +54,7 @@ cool | cool-beans | cool beans | mr. beans
 `alpha`<br>
 **Group Rule Class:**<br>
 `alpha-numeric`<br>
-**Regec Rule:**<br>
+**Regex Rule:**<br>
 
 ```javascript
 /^([a-zA-Z0-9]+)$/
@@ -75,7 +75,7 @@ For all numeric elements, specifying `min` and `max` HTML attributes will add ad
 `numeric`<br>
 **Group Rule Class:**<br>
 `numeric-whole`<br>
-**Regec Rule:**<br>
+**Regex Rule:**<br>
 
 ```javascript
 /^[-]?(([\d]{1,3}(,{1}[\d]{3})*)|[\d]+)$/
@@ -92,7 +92,7 @@ A negative or non negative number with optional thousands commas.<br>
 `numeric`<br>
 **Group Rule Class:**<br>
 `numeric-monetary`<br>
-**Regec Rule:**<br>
+**Regex Rule:**<br>
 
 ```javascript
 /^((-?[\d]{1,3}(,[\d]{3})*(\.[\d]{2})*)|-?[\d]+(\.[\d]{2})?)$/
@@ -111,7 +111,7 @@ This is one of the few default regexes that can take a additional parameter. If 
 `numeric`<br>
 **Group Rule Class:**<br>
 `numeric-decimal`<br>
-**Regec Rule:**<br>
+**Regex Rule:**<br>
 
 ```javascript
 /^((([\\d]{1,3}(,[\\d]{3})*)?(\\.[\\d]{1,decimalPlaces})?)|[\\d]*(\\.[\\d]{1,decimalPlaces})?)$/
@@ -128,7 +128,7 @@ Taking an optional `decimalPlaces` integer (defaults to 2 if not provided), any 
 `numeric`<br>
 **Group Rule Class:**<br>
 `numeric-full-year`<br>
-**Regec Rule:**<br>
+**Regex Rule:**<br>
 
 ```javascript
 /^(\d{4})$/
@@ -145,7 +145,7 @@ A four digit number.<br>
 `numeric`<br>
 **Group Rule Class:**<br>
 `numeric-date-picker`<br>
-**Regec Rule:**<br>
+**Regex Rule:**<br>
 
 ```javascript
 /^(\d{2}\/\d{2}\/\d{4})$/
