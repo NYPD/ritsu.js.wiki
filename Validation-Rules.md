@@ -20,8 +20,12 @@ Validation classes are separated out into two different groups: `alpha` and `num
 `alpha`<br>
 **Group Rule Class:**<br>
 `alpha-zip`<br>
-**Regex:**<br>
-`/(^\d{5}([\s-]?\d{4})?$)|(^[ABCEGHJKLMNPRSTVXY]{1}\d{1}[A-Z]{1} ?\d{1}[A-Z]{1}\d{1}$)/`<br>
+**Regec Rule:**<br>
+
+```javascript
+/(^\d{5}([\s-]?\d{4})?$)|(^[ABCEGHJKLMNPRSTVXY]{1}\d{1}[A-Z]{1} ?\d{1}[A-Z]{1}\d{1}$)/
+```
+
 **Description:**<br>
 Matches all Canadian or American postal codes with different formats. For USA it is: any 5 digits followed optionally by an optional space or dash or empty string and any 4 digits after the optional space or dash. For Canada it is: certain capital letters (only one), any digit (only one), any capital letter (only one), optional space, any digit (only one), any capitol letter (only one), and and digit (only one).<br>
 **Examples:**<br>
@@ -33,8 +37,12 @@ Matches all Canadian or American postal codes with different formats. For USA it
 `alpha`<br>
 **Group Rule Class:**<br>
 `alpha-only`<br>
-**Regex:**<br>
-`/^([A-Za-z\s\.\-])+$/`<br>
+**Regec Rule:**<br>
+
+```javascript
+/^([A-Za-z\s\.\-])+$/
+```
+
 **Description:**<br>
 Any case insensitive Roman character with periods, dashes, and spaces.<br>
 **Example:**<br>
@@ -46,8 +54,12 @@ cool | cool-beans | cool beans | mr. beans
 `alpha`<br>
 **Group Rule Class:**<br>
 `alpha-numeric`<br>
-**Regex:**<br>
-`/^([a-zA-Z0-9]+)$/`<br>
+**Regec Rule:**<br>
+
+```javascript
+/^([a-zA-Z0-9]+)$/
+```
+
 **Description:**<br>
 Any case insensitive Roman character and digit.<br>
 **Example:**<br>
@@ -63,8 +75,12 @@ For all numeric elements, specifying `min` and `max` HTML attributes will add ad
 `numeric`<br>
 **Group Rule Class:**<br>
 `numeric-whole`<br>
-**Regex:**<br>
-`/^[-]?(([\d]{1,3}(,{1}[\d]{3})*)|[\d]+)$/`<br>
+**Regec Rule:**<br>
+
+```javascript
+/^[-]?(([\d]{1,3}(,{1}[\d]{3})*)|[\d]+)$/
+```
+
 **Description:**<br>
 A negative or non negative number with optional thousands commas.<br>
 **Example:**<br>
@@ -76,8 +92,12 @@ A negative or non negative number with optional thousands commas.<br>
 `numeric`<br>
 **Group Rule Class:**<br>
 `numeric-monetary`<br>
-**Regex:**<br>
-`/^((-?[\d]{1,3}(,[\d]{3})*(\.[\d]{2})*)|-?[\d]+(\.[\d]{2})?)$/`<br>
+**Regec Rule:**<br>
+
+```javascript
+/^((-?[\d]{1,3}(,[\d]{3})*(\.[\d]{2})*)|-?[\d]+(\.[\d]{2})?)$/
+```
+
 **Description:**<br>
 A negative or non negative monetary amount with optional thousands commas and optional hundreds decimal place.<br>
 **Example:**<br>
@@ -91,8 +111,12 @@ This is one of the few default regexes that can take a additional parameter. If 
 `numeric`<br>
 **Group Rule Class:**<br>
 `numeric-decimal`<br>
-**Regex:**<br>
-`/^((([\\d]{1,3}(,[\\d]{3})*)?(\\.[\\d]{1,decimalPlaces})?)|[\\d]*(\\.[\\d]{1,decimalPlaces})?)$/`<br>
+**Regec Rule:**<br>
+
+```javascript
+/^((([\\d]{1,3}(,[\\d]{3})*)?(\\.[\\d]{1,decimalPlaces})?)|[\\d]*(\\.[\\d]{1,decimalPlaces})?)$/
+```
+
 **Description:**<br>
 Taking an optional `decimalPlaces` integer (defaults to 2 if not provided), any negative or non negative number amount with optional thousands commas and optional defined / hundreds decimal place.<br>
 **Example:**<br>
@@ -104,8 +128,12 @@ Taking an optional `decimalPlaces` integer (defaults to 2 if not provided), any 
 `numeric`<br>
 **Group Rule Class:**<br>
 `numeric-full-year`<br>
-**Regex:**<br>
-`/^(\d{4})$/`<br>
+**Regec Rule:**<br>
+
+```javascript
+/^(\d{4})$/
+```
+
 **Description:**<br>
 A four digit number.<br>
 **Example:**<br>
@@ -117,8 +145,12 @@ A four digit number.<br>
 `numeric`<br>
 **Group Rule Class:**<br>
 `numeric-date-picker`<br>
-**Regex:**<br>
-`/^(\d{2}\/\d{2}\/\d{4})$/`<br>
+**Regec Rule:**<br>
+
+```javascript
+/^(\d{2}\/\d{2}\/\d{4})$/
+```
+
 **Description:**<br>
 A date String in the format of MM/dd/YYYY. It _DOES NOT_ check for validity of the month or day number.<br>
 **Example:**<br>
