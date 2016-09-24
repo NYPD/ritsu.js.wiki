@@ -69,3 +69,57 @@ For all numeric elements, specifying `min` and `max` HTML attributes will add ad
 A negative or non negative number with optional thousands commas.<br>
 **Example:**<br>
 54 | -54 | -54,000 | 54000
+
+## Numeric monetary
+
+**Group Class:**<br>
+`numeric`<br>
+**Group Rule Class:**<br>
+`numeric-monetary`<br>
+**Regex:**<br>
+`/^((-?[\d]{1,3}(,[\d]{3})*(\.[\d]{2})*)|-?[\d]+(\.[\d]{2})?)$/`<br>
+**Description:**<br>
+A negative or non negative monetary amount with optional thousands commas and optional hundreds decimal place.<br>
+**Example:**<br>
+-54 | 54 | 54.00 | -54,544 | 54,544.54
+
+## Numeric decimal
+
+This is one of the few default regexes that can take a additional parameter. If you want to specify how many decimals the elemnt is allowed to have add a data attribute of `data-decimal-max=""` to the particular element. e.g. `<input class="numeric numeric-decimal" type="text" data-decimal-max="4">`
+
+**Group Class:**<br>
+`numeric`<br>
+**Group Rule Class:**<br>
+`numeric-decimal`<br>
+**Regex:**<br>
+`/^((([\\d]{1,3}(,[\\d]{3})*)?(\\.[\\d]{1,decimalPlaces})?)|[\\d]*(\\.[\\d]{1,decimalPlaces})?)$/`<br>
+**Description:**<br>
+Taking an optional `decimalPlaces` integer (defaults to 2 if not provided), any negative or non negative number amount with optional thousands commas and optional defined / hundreds decimal place.<br>
+**Example:**<br>
+`undefined data-decimal-max` -54 | `data-decimal-max="1"` 54.1 | `(undefined) data-decimal-max` 54 | `(undefined) data-decimal-max` 54.00 | `data-decimal-max="2"` 54.25 | `(undefined) data-decimal-max` -54,544 | `data-decimal-max="8"` 54,544.54231541
+
+## Numeric full year
+
+**Group Class:**<br>
+`numeric`<br>
+**Group Rule Class:**<br>
+`numeric-full-year`<br>
+**Regex:**<br>
+`/^(\d{4})$/`<br>
+**Description:**<br>
+A four digit number.<br>
+**Example:**<br>
+1999 | 2010 | 0000
+
+## Numeric date picker
+
+**Group Class:**<br>
+`numeric`<br>
+**Group Rule Class:**<br>
+`numeric-date-picker`<br>
+**Regex:**<br>
+`/^(\d{2}\/\d{2}\/\d{4})$/`<br>
+**Description:**<br>
+A date String in the format of MM/dd/YYYY. It _DOES NOT_ check for validity of the month or day number.<br>
+**Example:**<br>
+10/02/1990 | 12/12/2014 | 84/65/1990
