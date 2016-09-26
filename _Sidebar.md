@@ -12,6 +12,6 @@
 * **[markinvalidfields()](https://github.com/NYPD/ritsu.js/wiki/Methods#markinvalidfields)** 
 * **[showerrormessages()](https://github.com/NYPD/ritsu.js/wiki/Methods#showerrormessages)** 
 
-**[Validation-Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules)**
+**[Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules)**
 
 
