@@ -122,7 +122,7 @@ This is one of the few default regexes that can take a additional parameter. If 
 **Description:**<br>
 Taking an optional `decimalPlaces` integer (defaults to 2 if not provided), any negative or non negative number amount with optional thousands commas and optional defined / hundreds decimal place.<br>
 **Example:**<br>
-`undefined data-decimal-max` -54 | `data-decimal-max="1"` 54.1 | `(undefined) data-decimal-max` 54 | `(undefined) data-decimal-max` 54.00 | `data-decimal-max="2"` 54.25 | `(undefined) data-decimal-max` -54,544 | `data-decimal-max="8"` 54,544.54231541
+`(undefined) data-decimal-max` -54 | `data-decimal-max="1"` 54.1 | `(undefined) data-decimal-max` 54 | `(undefined) data-decimal-max` 54.00 | `data-decimal-max="2"` 54.25 | `(undefined) data-decimal-max` -54,544 | `data-decimal-max="8"` 54,544.54231541
 
 ## Numeric full year
 
