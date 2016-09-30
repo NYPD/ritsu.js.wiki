@@ -107,7 +107,7 @@ A negative or non negative monetary amount with optional thousands commas and op
 
 ## Numeric decimal
 
-This is one of the few default regexes that can take a additional parameter. If you want to specify how many decimals the element is allowed to have add a data attribute of `data-decimal-max=""` to the particular element. e.g. `<input class="numeric numeric-decimal" type="text" data-decimal-max="4">`
+This is one of the few default regexes that can take a additional parameter. If you want to specify how many decimals the element is allowed to have, add a data attribute of `data-decimal-max=""` to the particular element. e.g. `<input class="numeric numeric-decimal" type="text" data-decimal-max="4">`
 
 **Group Class:**<br>
 `numeric`<br>
