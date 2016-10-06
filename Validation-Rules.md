@@ -1,8 +1,10 @@
-There are various default validation set up in ritsu.js. All validation is done by testing the element's value depending on its validation class against a regular expression with the exception of the `min` and `max` attributes for numeric inputs.
+# General Info
 
-If an element does not contain any validation classes, it will **not be** validated when calling the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method.
+There are various default validation set up in ritsu.js. All validation is done by testing the element's value against a particular validation rule. When a `optional` HTML class is defined on a element, no validation will occur **if and only if** it has no value or an `""` (empty string).
 
-To specify a validation rule to be run against a particular element, two HTML classes must be added: `group` and `group-rule`.
+If an element does not contain any validation rule classes, it will **not be** validated when calling the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method with the exception of `<select>`'s. A `<select>` element will only be validated to make sure what the user selected is not `""` (empty string).
+
+To specify a validation rule to be run against a particular element, two HTML classes must be added: `rule-type` and `rule-name`.
 
 For example:
 
@@ -10,7 +12,9 @@ For example:
 <input class="numeric numeric-whole" type="text"/>
 ```
 
-Validation classes are separated out into two different groups: `alpha` and `numeric`. To specify which validation rules to apply see the various rules below.
+`numeric` is the rule type and `numeric-whole` is the rule name.
+
+There are two different rule types: `alpha` and `numeric`. To specify which validation rules to apply see the various rules below.
 
 # Alpha Validation
 
