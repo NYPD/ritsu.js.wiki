@@ -6,12 +6,10 @@
 
 **[Methods](https://github.com/NYPD/ritsu.js/wiki/Methods)**
 
-* **[initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize)** 
-* **[storeinitialformvalues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeinitialformvalues)** 
-* **[isformdirty()](https://github.com/NYPD/ritsu.js/wiki/Methods#isformdirty)** 
-* **[markinvalidfields()](https://github.com/NYPD/ritsu.js/wiki/Methods#markinvalidfields)** 
-* **[showerrormessages()](https://github.com/NYPD/ritsu.js/wiki/Methods#showerrormessages)** 
+- **[initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize)**
+- **[storeinitialformvalues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeinitialformvalues)**
+- **[isformdirty()](https://github.com/NYPD/ritsu.js/wiki/Methods#isformdirty)**
+- **[markinvalidfields()](https://github.com/NYPD/ritsu.js/wiki/Methods#markinvalidfields)**
+- **[showerrormessages()](https://github.com/NYPD/ritsu.js/wiki/Methods#showerrormessages)** 
 
 **[Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules)**
-
-

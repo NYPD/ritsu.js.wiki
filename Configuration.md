@@ -1,8 +1,9 @@
 By itself ritsu.js is set up with some default configuration, meaning it's good to go from the get-go. It uses the module-pattern to create sort of a "Singleton" that can be used anywhere throughout the application. If you need change any of the defaults, feel free to call the `ritsu.initialize(options....);` to change whatever you want.
 
 ## Options
-### useBootstrap3Stlying
-* default: `false`
+### useBootstrap3Stlying [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+- type: `Boolean`
+- default: `false`
 
 Specify whether ritsu.js should add error classes and messages directly to the invalid input or to the closest bootstrap 3 form group.
 
@@ -25,15 +26,24 @@ For example, suppose a 'numeric-whole' input was invalid:
 
 The 'has-error' class is placed at different locations in the HTML and the optional error message is either appended as a `help-block` span or a `error-label` label.
 
-### autoMarkInvalidFields
-* default: `true`
+### autoMarkInvalidFields [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+- type: `Boolean`
+- default: `true`
 
 When calling the `ritsu.validate()` method, invalid input fields will have the `has-error` class automatically applied to it or the parent form-group if using `useBootstrap3Stlying: true`. If set to false nothing will be marked and will have to be called manually using `ritsu.markInvalidFields()`
 
-### autoShowErrorMessages
-* default: `false`
+### autoShowErrorMessages [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+- type: `Boolean`
+- default: `false`
 
 When calling the `ritsu.validate()` method, invalid input fields will have an error message automatically applied to it if set to true. By default it is set to false, meaning the `ritsu.showErrorMessages()` method will have to be called manually.
+
+### validationRules [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
+- type: `Array` of [`ValidationRules`](https://github.com/NYPD/ritsu.js/wiki/Types#validationrules)
+- default: `undefined`
+
+When initializing ritsu.js you have the option of adding additional validation rules or overwriting the standard [validation rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) provided. See the [ValidationRule type](https://github.com/NYPD/ritsu.js/wiki/Types#validationrules) section for more information.
+
 
 ## Example Configurations
 
@@ -51,3 +61,19 @@ ritsu.initialize({
 });
 ```
 
+### New validation rules
+``` javascript
+
+var oddValidation = function(element) {return true};
+var evenValidation = function(element) {return true};
+var newNumericWholeValidation = function(element) {return true};
+
+ritsu.initialize({
+  validationRules: [
+    {ruleType: "numeric", ruleClass: "numeric-odd", validationFunction: oddValidation},
+    {ruleType: "numeric", ruleClass: "numeric-even", validationFunction: evenValidation},
+    //overwrite this rule with our new validation
+    {ruleClass: "numeric-whole", validationFunction: newNumericWholeValidation}
+  ]
+});
+```

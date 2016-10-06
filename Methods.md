@@ -3,7 +3,7 @@
 
 ### _.initialize(options)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 **Parameter:** options <br>
-**Type:** Plain javascript Object <br>
+**Type:** Plain javascript `Object` <br>
 **Description:** A set of key/value pairs that configure ritsu.js
 
 For more information check out the [Configuration](https://github.com/NYPD/ritsu.js/wiki/Configuration) page.
@@ -27,7 +27,7 @@ This signature does not accept any arguments.
 ### _.storeInitialFormValues($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 **Parameter:** $selector <br>
-**Type:** jQuery/zepto object <br>
+**Type:** jQuery/zepto `Object` <br>
 **Description:** A jQuery object containing form elements
 
 ---
@@ -68,7 +68,7 @@ This signature does not accept any arguments.
 ### _.isFormDirty($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 **Parameter:** $selector <br>
-**Type:** jQuery/zepto object <br>
+**Type:** jQuery/zepto `Object` <br>
 **Description:** A jQuery object containing form elements
 
 ---
@@ -121,7 +121,7 @@ This signature does not accept any arguments.
 ### _.validate($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 **Parameter:** $selector <br>
-**Type:** jQuery/zepto object <br>
+**Type:** jQuery/zepto `Object` <br>
 **Description:** A jQuery object containing form elements
 
 ---
@@ -169,7 +169,7 @@ This signature does not accept any arguments.
 ### _.markInvalidFields($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 **Parameter:** $selector <br>
-**Type:** jQuery/zepto object <br>
+**Type:** jQuery/zepto `Object` <br>
 **Description:** A jQuery object containing form elements
 
 ---
@@ -254,7 +254,7 @@ This signature does not accept any arguments.
 ### _.showErrorMessages($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 **Parameter:** $selector <br>
-**Type:** jQuery/zepto object <br>
+**Type:** jQuery/zepto `Object` <br>
 **Description:** A jQuery object containing form elements
 
 ---
@@ -326,4 +326,50 @@ HTML after validation:
     <span id="helpBlock" class="help-block">Please enter a whole number.</span>
   </div>
 </form>
+```
+# .addValidationRule()
+> returns the `ritsu` object itself
+
+### _.addValidationRule(ruleClass, validationFunction [, ruleType])_ [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
+
+**Parameter:** ruleClass <br>
+**Type:** `String` <br>
+**Description:** A string identifier for the rule to be added or updated
+
+**Parameter:** validationFunction <br>
+**Type:** `function` with a return type of `Boolean` <br>
+**Description:** a function taking in the `element` to be validated as a parameter. It then returns a boolean stating if the element is valid (`true`) or invalid (`false`).
+
+**Parameter:** ruleType <br>
+**Type:** `String` with a value of `"alpha"` or `"numeric"`<br>
+**Description:** Rule type identifier to determine validation behavior.
+
+### _.addValidationRule(rules)_ [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
+
+**Parameter:** rules <br>
+**Type:** `Array` <br>
+**Description:** An array of [ValidationRule](https://github.com/NYPD/ritsu.js/wiki/Types#validationrules) objects
+
+When adding a new rule, you can either a add a single rule using `ritsu.addValidationRule(ruleClass, validationFunction [, ruleType])` or add many rules at a time using `ritsu.addValidationRule(rules)`. These two methods can also update existing rules based on whether or not the `ruleClass` already exists as a rule in ritsu.js. Keep in mind if you are overwriting a rule in either method, there is no need to specify the `ruleType` identifier. The `ruleType` is only needed to add new rules.
+
+In the `.addValidationRule(rules)` method, you can add and update rules together at the same time within the `Array` passed in.
+
+### Example:
+#### Single Rule Mode
+
+```javascript
+
+var sillyValidationFunction = function(element) {return true};
+
+/*
+ * Adding a new rule that will validate all input elements with a "numeric-silly"
+ * class and simply mark them as valid since we are passing in a silly function
+ */
+ritsu.addValidationRule("numeric-silly", sillyValidationFunction, "numeric");
+
+/*
+ * Update the existing standard "numeric-whole" ValidationRule that comes by default in * ritsu.js to make it use our silly validation function we wrote instead when validating
+ * an input element with the "numeric-whole" class.
+ */
+ritsu.addValidationRule("numeric-whole", sillyValidationFunction);
 ```
