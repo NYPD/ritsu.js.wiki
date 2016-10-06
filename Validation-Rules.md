@@ -71,7 +71,7 @@ Cool | C00l | 1337 sp34k
 
 # Numeric Validation
 
-For all numeric elements, specifying `min` and `max` HTML attributes will add additional validation to that element. ritsu.js will first run the regex expression against the element's value and if passes the regex it will then check if the elements numerical value is valid with the given `min` and/or `max` HTML attributes.
+For all numeric elements, optionally specifying a `min` and `max` HTML attributes will add additional validation to that element. ritsu.js will first run the appropriate validation rule against the element's value and if passes the ritsu.js it will then check if the elements numerical value is valid with the given `min` and/or `max` HTML attributes.
 
 **Note:** At the moment ritsu.js does not handle different international numeric conventions for numbers e.g. `1,253,555.00` vs `1.253.555,00`. It only takes into account US-English style formats (comma separator for thousands and period separator for decimals.) This is something to be considered in a future version.
 
