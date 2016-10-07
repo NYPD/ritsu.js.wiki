@@ -1,3 +1,23 @@
+### [v0.2.0-beta](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0-beta) (2016-9-29)
+#### Highlights
+
+- First beta of v0.2.0
+- Ability to add new or overwrite validation rules
+
+### Migration Considerations
+- The previous `numeric-date-picker` rule class has been renamed to `numeric-jquery-date`. This update also fixed a bug in the previous validation where the field was not being validated properly
+
+See [Milestone v0.2.0](https://github.com/NYPD/ritsu.js/milestone/4?closed=1) for issues closed.
+
+### [v0.1.1](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.1) (2016-9-29)
+#### Highlights
+- Added basic email validation
+- Removed Zepto.js library dependency
+- Minor cosmetic improvements for the included css 
+
+See [Milestone v0.1.1](https://github.com/NYPD/ritsu.js/milestone/5?closed=1) for issues closed.
+
+
 ### [v0.1.0](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0) (2016-9-28)
 #### Highlights
 * First non-beta release of ritsu.js
