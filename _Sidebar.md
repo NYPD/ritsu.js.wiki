@@ -13,12 +13,12 @@
 
 **[Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules)**
 
-Alpha Validation
+_Alpha Validation_
 - [Zip Code](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#zip-code)
 - [Alpha Only](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#alpha-only)
 - [Alphanumeric](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#alphanumeric)
 
-Numeric Validation
+_Numeric Validation_
 - [Whole Number](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#whole-number)
 - [Monetary Amount](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#monetary-amount)
 - [Decimal Amount](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#decimal-amount)
