@@ -25,7 +25,7 @@ There are two different rule types: `"alpha"` and `"numeric"`. Most of the defau
 
 ## Alpha Validation
 
-### Zip code
+### Zip Code
 
 **Rule Type:**<br>
 `alpha`<br>
@@ -40,7 +40,7 @@ Matches all Canadian or American postal codes with different formats. For USA it
 **Examples:**<br>
 19608 | 19608-8911 | A9C1A1 | A9C 1A1
 
-### Alpha only
+### Alpha Only
 
 **Rule Type:**<br>
 `alpha`<br>
@@ -55,7 +55,7 @@ Any case insensitive Roman character with periods, dashes, and spaces.<br>
 **Example:**<br>
 cool | cool-beans | cool beans | mr. beans
 
-### Alpha numeric
+### Alphanumeric
 
 **Rule Type:**<br>
 `alpha`<br>
@@ -76,7 +76,7 @@ For all numeric elements, optionally specifying a `min` and `max` HTML attribute
 
 **Note:** At the moment ritsu.js does not handle different international numeric conventions for numbers e.g. `1,253,555.00` vs `1.253.555,00`. It only takes into account US-English style formats (comma separator for thousands and period separator for decimals.) This is something to be considered in a future version.
 
-### Numeric whole
+### Whole Number
 
 **Rule Type:**<br>
 `numeric`<br>
@@ -91,7 +91,7 @@ A negative or non negative number with optional thousands commas.<br>
 **Example:**<br>
 54 | -54 | -54,000 | 54000
 
-### Numeric monetary
+### Monetary Amount
 
 **Rule Type:**<br>
 `numeric`<br>
@@ -106,7 +106,7 @@ A negative or non negative monetary amount with optional thousands commas and op
 **Example:**<br>
 -54 | 54 | 54.00 | -54,544 | 54,544.54
 
-## Numeric decimal
+## Decimal Amount
 
 This is one of the few default validation rules that can take additional information. If you want to specify how many decimals the element is allowed to have, add a data attribute of `data-decimal-max=""` to the particular element. e.g. `<input class="numeric numeric-decimal" type="text" data-decimal-max="4">`
 
@@ -123,7 +123,7 @@ Taking an optional `decimalPlaces` integer (defaults to 2 if not provided), any 
 **Example:**<br>
 `undefined` -54 | `data-decimal-max="1"` 54.1 | `undefined` 54 | `undefined` 54.00 | `data-decimal-max="2"` 54.25 | `undefined` -54,544 | `data-decimal-max="8"` 54,544.54231541
 
-### Numeric full year
+### Full Year
 
 **Rule Type:**<br>
 `numeric`<br>
@@ -138,7 +138,7 @@ A four digit number.<br>
 **Example:**<br>
 1999 | 2010 | 0000
 
-### Numeric jQuery date
+### jQuery Datepicker
 This validation rule is only for the jQuery UI [date picker](https://jqueryui.com/datepicker/) plugin. Attempting to run this rule on a non jQuery UI [date picker](https://jqueryui.com/datepicker/) will result in JavaScript exceptions.
 
 This rule can take an additional flag. If a data attribute of `data-no-past-date` is provided on the [date picker](https://jqueryui.com/datepicker/) input, the rule will check to make sure the date the user selects is not a date in the past.
@@ -146,7 +146,7 @@ This rule can take an additional flag. If a data attribute of `data-no-past-date
 **Rule Type:**<br>
 `numeric`<br>
 **Rule Name:**<br>
-`numeric-jquery-date`<br>
+`numeric-jquery-datepicker`<br>
 **Rule:**<br>
 ```javascript
 var $element = $(element);
