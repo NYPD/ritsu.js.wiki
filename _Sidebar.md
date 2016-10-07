@@ -20,11 +20,11 @@
 #### Alpha Validation
 - [Zip Code](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#zip-code)
 - [Alpha Only](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#alpha-only)
-- [Alphanumeric](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#alpha-numeric)
+- [Alphanumeric](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#alphanumeric)
 
 #### Numeric Validation
 - [Whole Number](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#whole-number)
 - [Monetary Amount](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#monetary-amount)
 - [Decimal Amount](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#decimal-amount)
 - [Full Year](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#full-year)
-- [jQuery Datepicker](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#numeric-jquery-datepicker)
+- [jQuery Datepicker](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#jquery-datepicker)
