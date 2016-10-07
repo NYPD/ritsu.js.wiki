@@ -39,10 +39,10 @@ When calling the `ritsu.validate()` method, invalid input fields will have the `
 When calling the `ritsu.validate()` method, invalid input fields will have an error message automatically applied to it if set to true. By default it is set to false, meaning the `ritsu.showErrorMessages()` method will have to be called manually.
 
 ### validationRules [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
-- type: `Array` of [`ValidationRules`](https://github.com/NYPD/ritsu.js/wiki/Types#validationrules)
+- type: `Array` of [`ValidationRule`s](https://github.com/NYPD/ritsu.js/wiki/Types#validationrule)
 - default: `undefined`
 
-When initializing ritsu.js you have the option of adding additional validation rules or overwriting the standard [validation rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) provided. See the [ValidationRule type](https://github.com/NYPD/ritsu.js/wiki/Types#validationrules) section for more information.
+When initializing ritsu.js you have the option of adding additional validation rules or overwriting the standard [validation rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) provided. See the [ValidationRule type](https://github.com/NYPD/ritsu.js/wiki/Types#validationrule) section for more information.
 
 
 ## Example Configurations
