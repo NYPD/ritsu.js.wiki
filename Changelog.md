@@ -1,4 +1,4 @@
-### [v0.2.0-beta](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0-beta) (2016-9-29)
+### [v0.2.0-beta](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0-beta) (2016-10-06)
 #### Highlights
 
 - First beta of v0.2.0
