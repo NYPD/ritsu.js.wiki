@@ -1,12 +1,8 @@
-### [Home](https://github.com/NYPD/ritsu.js/wiki)
-
-### [Changelog](https://github.com/NYPD/ritsu.js/wiki/Changelog)
-
-### [Configuration](https://github.com/NYPD/ritsu.js/wiki/Configuration)
-
-### [Types](https://github.com/NYPD/ritsu.js/wiki/Types)
-
-### [Methods](https://github.com/NYPD/ritsu.js/wiki/Methods)
+**[Home](https://github.com/NYPD/ritsu.js/wiki)** <br>
+**[Changelog](https://github.com/NYPD/ritsu.js/wiki/Changelog)** <br>
+**[Configuration](https://github.com/NYPD/ritsu.js/wiki/Configuration)** <br>
+**[Types](https://github.com/NYPD/ritsu.js/wiki/Types)** <br>
+**[Methods](https://github.com/NYPD/ritsu.js/wiki/Methods)** <br>
 
 - [initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize)
 - [storeinitialformvalues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeinitialformvalues)
@@ -15,14 +11,14 @@
 - [showerrormessages()](https://github.com/NYPD/ritsu.js/wiki/Methods#showerrormessages)
 - [addValidationRule()](https://github.com/NYPD/ritsu.js/wiki/Methods#addvalidationrule)
 
-### [Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules)
+**[Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules)**
 
-**Alpha Validation**
+Alpha Validation
 - [Zip Code](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#zip-code)
 - [Alpha Only](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#alpha-only)
 - [Alphanumeric](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#alphanumeric)
 
-**Numeric Validation**
+Numeric Validation
 - [Whole Number](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#whole-number)
 - [Monetary Amount](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#monetary-amount)
 - [Decimal Amount](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#decimal-amount)
