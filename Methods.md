@@ -355,7 +355,7 @@ When adding a new rule, you can either a add a single rule using `ritsu.addValid
 In the `.addValidationRule(rules)` method, you can add and update rules together at the same time within the `Array` passed in.
 
 ### Example:
-#### Single Rule Mode
+#### Adding A Single ValidationRule:
 
 ```javascript
 
@@ -368,8 +368,22 @@ var sillyValidationFunction = function(element) {return true};
 ritsu.addValidationRule("numeric-silly", sillyValidationFunction, "numeric");
 
 /*
- * Update the existing standard "numeric-whole" ValidationRule that comes by default in * ritsu.js to make it use our silly validation function we wrote instead when validating
+ * Update the existing standard "numeric-whole" ValidationRule that comes by default in
+ * ritsu.js to make it use our silly validation function we wrote instead when validating
  * an input element with the "numeric-whole" class.
  */
 ritsu.addValidationRule("numeric-whole", sillyValidationFunction);
+```
+
+#### Adding Multiple ValidationRules:
+```javascript
+
+var sillyValidationFunction = function(element) {return true};
+
+ritsu.addValidationRule([
+  {ruleClass: "numeric-silly", validationFunction: sillyValidationFunction, ruleType: "numeric"}, //add rule
+  {ruleClass: "numeric-silly2", validationFunction: sillyValidationFunction, ruleType: "numeric"}, //add rule
+  {ruleClass: "numeric-whole", validationFunction: sillyValidationFunction}, //update rule
+]);
+
 ```
