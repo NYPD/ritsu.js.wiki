@@ -7,8 +7,6 @@
 ### Migration Considerations
 - The previous `numeric-date-picker` rule class has been renamed to `numeric-jquery-date`. This update also fixed a bug in the previous validation where the field was not being validated properly
 
-See [Milestone v0.2.0](https://github.com/NYPD/ritsu.js/milestone/4?closed=1) for issues closed.
-
 ### [v0.1.1](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.1) (2016-9-29)
 #### Highlights
 - Added basic email validation
