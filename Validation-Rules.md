@@ -181,13 +181,11 @@ This validation rule is only for the jQuery UI [date picker](https://jqueryui.co
 **Validation Rule:**  
 ```javascript
 var $element = $(element);
-
 var isValid = $element.datepicker('getDate') !== null;
 
-if(!isValid) return isValid; //Its not valid, no point ot validate it more
+if (!isValid) return isValid; //Its not valid, no point to validate it more
 
 var dateSelectedInMillis = $element.datepicker('getDate').getTime();
-
 var isNoPastDate = element.hasAttribute('data-no-past-date');
 
 if (isNoPastDate) {
@@ -195,6 +193,8 @@ if (isNoPastDate) {
   var dateWithNoTime = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   isValid = dateSelectedInMillis >= dateWithNoTime.getTime();
 }
+
+if (!isValid) return isValid; //Its not valid, no point to validate it more
 
 var minAttr = element.getAttribute('min');
 var maxAttr = element.getAttribute('max');
