@@ -89,7 +89,7 @@ For all numeric elements, optionally specifying a `min` and `max` HTML attribute
 
 **Note:** At the moment ritsu.js does not handle different international numeric conventions for numbers e.g. `1,253,555.00` vs `1.253.555,00`. It only takes into account US-English style formats (comma separator for thousands and period separator for decimals.) This is something to be considered in a future version.
 
-**Note 2:** If the field value is not a standard number, e.g. `12:54` (time) or `12/12/2016` (date), then the `min` and `max` HTML attribute validation will be skipped. So if it can't be converted into a `number` then it won't be validated for `min` and `max` unless otherwise specified in the default validation rules documentation. You will need to implement your own [`ValidationRule`.](https://github.com/NYPD/ritsu.js/wiki/Types#validationrule) to account for this.
+**Note 2:** If the field value is not a standard number, e.g. `12:54` (time) or `12/12/2016` (date), then the `min` and `max` HTML attribute validation will be skipped. So if it can't be converted into a `number` then it won't be validated for `min` and `max` unless otherwise specified in the default validation rules documentation. You will need to implement your own [`ValidationRule`](https://github.com/NYPD/ritsu.js/wiki/Types#validationrule) to account for this.
 
 ### Whole Number
 
