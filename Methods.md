@@ -30,7 +30,7 @@ This signature does not accept any arguments.
 ### _.storeInitialFormValues($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 Parameter: $selector <br>
-Type: jQuery/zepto `Object` <br>
+Type: jQuery `Object` <br>
 Description: A jQuery object containing form elements
 
 ---
@@ -39,7 +39,7 @@ When called without any arguments, ritsu.js by default selects all inputs, texta
 ```javascript
 $('input, textarea, select')
 ```
-Otherwise it will use whatever jQuery/zepto object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
+Otherwise it will use whatever jQuery object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
 
 It will then loop through all the elements to store all the current values of the particular element. If the element is of `type="radio"` or `type="checkbox"`, ritsu.js will store the current state of it (if it currently selected/checked). If the input is of `type="file"` it insteads stores a simple file hash of `file name + file size + file last modified`.
 
@@ -71,7 +71,7 @@ This signature does not accept any arguments.
 ### _.isFormDirty($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 Parameter: $selector <br>
-Type: jQuery/zepto `Object` <br>
+Type: jQuery `Object` <br>
 Description: A jQuery object containing form elements
 
 ---
@@ -80,7 +80,7 @@ When called without any arguments, ritsu.js by default selects all inputs, texta
 ```javascript
 $('input, textarea, select')
 ```
-Otherwise it will use whatever jQuery/zepto object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
+Otherwise it will use whatever jQuery object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
 
 It will then loop through all the elements checking its current value to the value previously stores using the [.storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeInitialFormValues). Remember to call that method at least once prior to calling this one or else you will get false positives. For more information on how certain types of inputs are stored see the [.storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeInitialFormValues) method.
 
@@ -124,7 +124,7 @@ This signature does not accept any arguments.
 ### _.validate($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 Parameter: $selector <br>
-Type: jQuery/zepto `Object` <br>
+Type: jQuery `Object` <br>
 Description: A jQuery object containing form elements
 
 ---
@@ -133,7 +133,7 @@ When called without any arguments, ritsu.js by default selects all inputs, texta
 ```javascript
 $('input, textarea, select')
 ```
-Otherwise it will use whatever jQuery/zepto object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
+Otherwise it will use whatever jQuery object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
 
 It will then loop through all the elements checking to see if they pass the appropriate validation using the validation classes descibed in the [Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) page. If an element does not pass validation ritsu.js will mark that element as invalid internally. After all the elements run through validation, ritsu.js will then call [markInvalidFields()](https://github.com/NYPD/ritsu.js/wiki/Methods#markInvalidFields)  and/or [showErrorMessages()](https://github.com/NYPD/ritsu.js/wiki/Methods#showErrorMessages) depending on whether or not the `autoMarkInvalidFields` and `autoShowErrorMessages` from the [initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize) method are set to true or not.
 
@@ -172,7 +172,7 @@ This signature does not accept any arguments.
 ### _.markInvalidFields($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 Parameter: $selector <br>
-Type: jQuery/zepto `Object` <br>
+Type: jQuery `Object` <br>
 Description: A jQuery object containing form elements
 
 ---
@@ -181,7 +181,7 @@ When called without any arguments, ritsu.js by default selects all inputs, texta
 ```javascript
 $('input, textarea, select')
 ```
-Otherwise it will use whatever jQuery/zepto object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
+Otherwise it will use whatever jQuery object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
 
 It will then loop through all the elements and either add or remove the `has-error` to each one depending on the results of the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method.
 
@@ -257,7 +257,7 @@ This signature does not accept any arguments.
 ### _.showErrorMessages($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
 Parameter: $selector <br>
-Type: jQuery/zepto `Object` <br>
+Type: jQuery `Object` <br>
 Description: A jQuery object containing form elements
 
 ---
@@ -266,7 +266,7 @@ When called without any arguments, ritsu.js by default selects all inputs, texta
 ```javascript
 $('input, textarea, select');
 ```
-Otherwise it will use whatever jQuery/zepto object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
+Otherwise it will use whatever jQuery object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
 
 It will then loop through all the elements appending an error message to each element depending on the results of the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method.
 
@@ -436,4 +436,31 @@ ritsu.addValidationRule([
   {ruleType: "numeric", ruleClass: "numeric-whole", validationFunction: sillyValidationFunction}
 ]);
 
+```
+
+## .getRuleByRuleClass()
+> returns a [`ValidationRule`](https://github.com/NYPD/ritsu.js/wiki/Types#validationrules)
+
+### _.getRuleByRuleClass(ruleClass)_ [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
+
+Parameter: ruleClass <br>
+Type: `String` <br>
+Description: Returns the [`ValidationRule`](https://github.com/NYPD/ritsu.js/wiki/Types#validationrules) found in the current set of validation rules using the `ruleClass` property. If no valdiation rule is found it returns `null`.
+
+### _.getRuleByRuleClass(ruleClasses)_ [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
+
+Parameter: ruleClass <br>
+Type: `Array` of `strings` <br>
+Description: Returns the **first** [`ValidationRule`](https://github.com/NYPD/ritsu.js/wiki/Types#validationrules) found in the current set of validation rules using the `ruleClass` property. If no valdiation rule is found it returns `null`.
+
+When calling this method with an `array` of html classes, **the first rule match** it finds will be returned, not all the rules that match. This is provided as a helper method when you want to pass all of the input's HTML classes rather than parse it out. Otherwise this method simply finds and returns the validation rule that is currently active in ritsu.js. 
+
+#### Example:
+```javascript
+var numericWholeRule = ritsu.rules.getRuleByRuleClass('numeric-whole');
+
+var elementClassString = element.getAttribute('class');
+var elementClasses = elementClassString.split(' '); //Not null safe
+
+var elementRule = rules.getRuleByRuleClass(elementClasses);
 ```

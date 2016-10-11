@@ -13,6 +13,8 @@
 
 [_Rules API_](https://github.com/NYPD/ritsu.js/wiki/Methods#rules-api)
 - [addValidationRule()](https://github.com/NYPD/ritsu.js/wiki/Methods#addvalidationrule)
+- [getRuleByRuleClass()](https://github.com/NYPD/ritsu.js/wiki/Methods#getrulebyruleclass)
+
 
 **[Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules)**
 
