@@ -14,7 +14,18 @@ A ValidationRule object is a specific ritsu.js object that is used to validate a
     - required
     - type: `function` with a return type of `Boolean`
     - a function taking in the `element` to be validated as a parameter. It then returns a boolean stating if the element is valid (`true`) or invalid (`false`).
+  - errorMessage
+    - optional
+    - type: `function` with a return type of `String` **or** `String`
+    - a function taking in the `element` that failed validation as a parameter. It then returns a custom string error message to display. If `errorMessage` is not provided, ritsu.js will default this to a function that returns "Invalid value".
 
-e.g. `{ruleType: "numeric", ruleClass: "numeric-odd", validationFunction: coolFunction}`
+Quick Examples:
+``` javascript
+//This rule will get a default error message of "Invalid value"
+{ruleType: "numeric", ruleClass: "numeric-odd", validationFunction: coolFunction}
+{ruleType: "numeric", ruleClass: "numeric-odd", validationFunction: coolFunction, errorMessage: coolErrorMessageFunction}
+{ruleType: "numeric", ruleClass: "numeric-odd", validationFunction: coolFunction, errorMessage: "Number needs to be odd"}
+```
+Internally, the `errorMessage` attribute is **always** going to be a function with a return type of `string`. However for convenience, if ritsu.js detects this is a `string`, it will create a basic no logic function for you that returns that exact string. Also for convenience, if no `errorMessage` attribute is defined, ritsu.js will simply assign it a default function that return "Invalid value".
 
-**Note:** If you are trying to add a new rule but the `ruleClass` identifier already  exists in ritsu.js, ritsu.js will simply update that rules `validationFunction` with whatever you decalred.
+**Note:** If you are trying to add a new rule but the `ruleClass` identifier already  exists in ritsu.js, ritsu.js will simply overwrite that rule with whatever you you passed in.

@@ -1,10 +1,30 @@
 # General Info
 
-There are various default validation rules set up in ritsu.js. All validation is done by testing the element's value against a particular validation rule. When a `optional` HTML class is defined on a element, no validation will occur **if and only if** it has no value or an `""` (empty string).
+There are various default validation rules set up in ritsu.js. All validation is done by testing the element's value against a particular validation rule.
+
+At the moment there are 3 global rule attributes/classes that all validation rules takes into consideration:
+
+- When a `optional` HTML class is defined on a element, no validation will occur **if and only if** it has no value or an `""` (empty string).
+- When a `pattern` HTML attribute is applied to the input element, validation of that input will run **only** against that pattern regex. See [this MDN doc](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-pattern) for more information.
+- When a `data-error-message` HTML attribute is added to the input, the error message specified in that attibute will overwrite whatever was specified in the particular rule (if any) that validated it.
+
+Exampled of the global attribute/classes:
+```html
+<!-- Valid input since there is no value and has an optional class -->
+<input class="numeric numeric-whole optional" type="text" value="" />
+
+<!-- When validated, for this element to pass validation the value has to match "abc".
+The normal numeric-whole rule does not get run -->
+<input class="numeric numeric-whole optional" type="text" pattern="abc" />
+
+<!-- If this numeric-whole input failed validation, the error message "Ya dun goofed"
+ gets displayed rather than the default for that rule -->
+<input class="numeric numeric-whole optional" type="text" data-error-message="Ya dun goofed" />
+```
 
 To specify a validation rule to be run against a particular element, two HTML classes must be added: `rule-type` and `rule-name`.
 
-For Valid Values:
+e.g:
 
 ```html
 <input class="numeric numeric-whole" type="text"/>

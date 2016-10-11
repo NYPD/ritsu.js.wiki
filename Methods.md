@@ -1,14 +1,17 @@
-# .initialize()
+# ritsu API
+The main API of the ritsu.js library. Simply access this by calling `ritsu` in your JavaScript code.
+
+## .initialize()
 > returns the `ritsu` object itself
 
 ### _.initialize(options)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
-**Parameter:** options <br>
-**Type:** Plain javascript `Object` <br>
-**Description:** A set of key/value pairs that configure ritsu.js
+Parameter: options <br>
+Type: Plain javascript `Object` <br>
+Description: A set of key/value pairs that configure ritsu.js
 
 For more information check out the [Configuration](https://github.com/NYPD/ritsu.js/wiki/Configuration) page.
 
-### Example:
+#### Example:
 ```javascript
 ritsu.initialize({
   useBootstrap3Stlying: true,
@@ -17,7 +20,7 @@ ritsu.initialize({
 });
 ```
 
-# .storeInitialFormValues()
+## .storeInitialFormValues()
 > returns the `ritsu` object itself
 
 ### _.storeInitialFormValues()_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
@@ -26,9 +29,9 @@ This signature does not accept any arguments.
 
 ### _.storeInitialFormValues($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
-**Parameter:** $selector <br>
-**Type:** jQuery/zepto `Object` <br>
-**Description:** A jQuery object containing form elements
+Parameter: $selector <br>
+Type: jQuery/zepto `Object` <br>
+Description: A jQuery object containing form elements
 
 ---
 
@@ -58,7 +61,7 @@ var $userFormInputs = $('#user-form input');
 ritsu.storeInitialFormValues($userFormInputs);
 ```
 
-# .isFormDirty()
+## .isFormDirty()
 > returns a javascript `boolean`
 
 ### _.isFormDirty()_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
@@ -67,9 +70,9 @@ This signature does not accept any arguments.
 
 ### _.isFormDirty($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
-**Parameter:** $selector <br>
-**Type:** jQuery/zepto `Object` <br>
-**Description:** A jQuery object containing form elements
+Parameter: $selector <br>
+Type: jQuery/zepto `Object` <br>
+Description: A jQuery object containing form elements
 
 ---
 
@@ -92,7 +95,7 @@ An extra step must potentially be done when comparing inputs of `type="file"`. I
 
 Failure to provide this data attribute in this particular scenario will result in ritsu.js flagging this input as dirty when in reality it might have never changed.
 
-### Example:
+#### Example:
 ```html
 <form id="user-form">
   <input class="numeric numeric-whole" type="text" value="50">
@@ -111,7 +114,7 @@ $userFormInputs.val(51);//Value changed in input
 var isFormDirtyNow = ritsu.isFormDirty($userFormInputs); //This is true
 ```
 
-# .validate()
+## .validate()
 > returns a javascript `boolean`
 
 ### _.validate()_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
@@ -120,9 +123,9 @@ This signature does not accept any arguments.
 
 ### _.validate($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
-**Parameter:** $selector <br>
-**Type:** jQuery/zepto `Object` <br>
-**Description:** A jQuery object containing form elements
+Parameter: $selector <br>
+Type: jQuery/zepto `Object` <br>
+Description: A jQuery object containing form elements
 
 ---
 
@@ -138,7 +141,7 @@ A boolean is returned at the very end indicating if whether the **all** the elem
 
 **Note:** At the moment only `input[type="text"]`, `select`, and `textarea` gets validated. New input types in HTML are not currently supported and checkboxes/radios are not validated to make sure they are selected/checked or not.
 
-### Example:
+#### Example:
 ```html
 <form id="user-form">
   <input class="numeric numeric-whole" type="text" value="Not a number">
@@ -159,7 +162,7 @@ HTML after validation:
 </form>
 ```
 
-# .markInvalidFields()
+## .markInvalidFields()
 > returns the `ritsu` object itself
 
 ### _.markInvalidFields()_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
@@ -168,9 +171,9 @@ This signature does not accept any arguments.
 
 ### _.markInvalidFields($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
-**Parameter:** $selector <br>
-**Type:** jQuery/zepto `Object` <br>
-**Description:** A jQuery object containing form elements
+Parameter: $selector <br>
+Type: jQuery/zepto `Object` <br>
+Description: A jQuery object containing form elements
 
 ---
 
@@ -184,8 +187,8 @@ It will then loop through all the elements and either add or remove the `has-err
 
 Keep in mind that if you are using Bootstrap 3 in your project, to turn on the `useBootstrap3Stlying` flag in the [.initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize) method so the `has-error` class gets set at the `.form-group` element instead.
 
-### Example:
-#### Non-Bootstrap
+#### Example:
+###### Non-Bootstrap
 ```html
 <form id="user-form">
   <input class="numeric numeric-whole" type="text" value="Not a number">
@@ -211,7 +214,7 @@ HTML after validation:
 </form>
 ```
 
-#### Using Bootstrap 3
+###### Using Bootstrap 3
 ```html
 <form id="user-form">
   <div class="form-group">
@@ -244,7 +247,7 @@ HTML after validation:
 </form>
 ```
 
-# .showErrorMessages()
+## .showErrorMessages()
 > returns the `ritsu` object itself
 
 ### _.showErrorMessages()_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
@@ -253,9 +256,9 @@ This signature does not accept any arguments.
 
 ### _.showErrorMessages($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
 
-**Parameter:** $selector <br>
-**Type:** jQuery/zepto `Object` <br>
-**Description:** A jQuery object containing form elements
+Parameter: $selector <br>
+Type: jQuery/zepto `Object` <br>
+Description: A jQuery object containing form elements
 
 ---
 
@@ -271,8 +274,8 @@ If not using Bootstrap 3, the error message will be appended to the closest `.er
 
 Keep in mind that if you are using Bootstrap 3 in your project, to turn on the `useBootstrap3Stlying` flag in the [.initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize) method a `.help-block` span gets appended instead.
 
-### Example:
-#### Non-Bootstrap
+#### Example:
+###### Non-Bootstrap
 ```html
 <form id="user-form">
   <input class="numeric numeric-whole" type="text" value="Not a number">
@@ -295,7 +298,7 @@ HTML after validation:
 </form>
 ```
 
-#### Using Bootstrap 3
+###### Using Bootstrap 3
 ```html
 <form id="user-form">
   <div class="form-group">
@@ -327,35 +330,69 @@ HTML after validation:
   </div>
 </form>
 ```
-# .addValidationRule()
-> returns the `ritsu` object itself
 
-### _.addValidationRule(ruleClass, validationFunction [, ruleType])_ [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
+# rules API
+The rules API gives you access and control to the rules storage that is used in validation. Simply access this API by calling `ritsu.rules` in your JavaScript code.
 
-**Parameter:** ruleClass <br>
-**Type:** `String` <br>
-**Description:** A string identifier for the rule to be added or updated
+## .addValidationRule()
+> void method.
 
-**Parameter:** validationFunction <br>
-**Type:** `function` with a return type of `Boolean` <br>
-**Description:** a function taking in the `element` to be validated as a parameter. It then returns a boolean stating if the element is valid (`true`) or invalid (`false`).
+### _.addValidationRule(ruleType, ruleClass, validationFunction [, errorMessage])_ [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
 
-**Parameter:** ruleType <br>
-**Type:** `String` with a value of `"alpha"` or `"numeric"`<br>
-**Description:** Rule type identifier to determine validation behavior.
+Parameter: ruleType <br>
+Type: `String` with a value of `"alpha"` or `"numeric"`<br>
+Description: Rule type identifier to determine validation behavior.
+
+Parameter: ruleClass <br>
+Type: `String` <br>
+Description: A string identifier for the rule to be added or updated
+
+Parameter: validationFunction <br>
+Type: `function` with a return type of `Boolean` <br>
+Description: a function taking in the `element` to be validated as a parameter. It then returns a boolean stating if the element is valid (`true`) or invalid (`false`).
+
+Parameter: errorMessage <br>
+Type: `String` <br>
+Description: A string error message to display if an element fails this rule
+
+### _.addValidationRule(ruleType, ruleClass, validationFunction [, errorMessageFunction])_ [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
+
+Parameter: ruleType <br>
+Type: `String` with a value of `"alpha"` or `"numeric"`<br>
+Description: Rule type identifier to determine validation behavior.
+
+Parameter: ruleClass <br>
+Type: `String` <br>
+Description: A string identifier for the rule to be added or updated
+
+Parameter: validationFunction <br>
+Type: `function` with a return type of `Boolean` <br>
+Description: a function taking in the `element` to be validated as a parameter. It then returns a boolean stating if the element is valid (`true`) or invalid (`false`).
+
+Parameter: errorMessageFunction <br>
+Type: `function` <br>
+Description: A `function` that takes in the HTML element that failed this rule as a parameter and return a `string` error message.  
+
+### _.addValidationRule(rule)_ [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
+
+Parameter: rule <br>
+Type: [`ValidationRule`](https://github.com/NYPD/ritsu.js/wiki/Types#validationrule) <br>
+Description: A single [ValidationRule](https://github.com/NYPD/ritsu.js/wiki/Types#validationrules) object
 
 ### _.addValidationRule(rules)_ [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
 
-**Parameter:** rules <br>
-**Type:** `Array` <br>
-**Description:** An array of [ValidationRule](https://github.com/NYPD/ritsu.js/wiki/Types#validationrules) objects
+Parameter: rules <br>
+Type: `Array` <br>
+Description: An array of [ValidationRule](https://github.com/NYPD/ritsu.js/wiki/Types#validationrules) objects
 
-When adding a new rule, you can either a add a single rule using `ritsu.addValidationRule(ruleClass, validationFunction [, ruleType])` or add many rules at a time using `ritsu.addValidationRule(rules)`. These two methods can also update existing rules based on whether or not the `ruleClass` already exists as a rule in ritsu.js. Keep in mind if you are overwriting a rule in either method, there is no need to specify the `ruleType` identifier. The `ruleType` is only needed to add new rules.
+Ideally the default rules in ritsu.js should be able to cover most validation scenarios. However, if the need for a custom validation arises, the `.addValidationRule()` method will allow you to add an additional rule(s) to be used during the main `ritsu.validate()` operation. If there is a few one-off inputs that need a particular validation rule or a particular rule error message, consider using the global validation rule input attributes [`pattern `]() and [`data-error-message`]()
 
-In the `.addValidationRule(rules)` method, you can add and update rules together at the same time within the `Array` passed in.
+Note: When trying to add a new rule but the `ruleClass` identifier already  exists in ritsu.js, ritsu.js will simply overwrite that rule with whatever you you passed in.
 
-### Example:
-#### Adding A Single ValidationRule:
+Note 2: When adding a validation rule, regardless of which method type you use, keep in mind that `errorMessage` / `errorMessageFunction` is optional, even  when passing a single [ValidationRule](https://github.com/NYPD/ritsu.js/wiki/Types#validationrules) object or an array of them (click on the link for more info).
+
+#### Example:
+###### Adding A Single ValidationRule:
 
 ```javascript
 
@@ -363,27 +400,40 @@ var sillyValidationFunction = function(element) {return true};
 
 /*
  * Adding a new rule that will validate all input elements with a "numeric-silly"
- * class and simply mark them as valid since we are passing in a silly function
+ * class and simply mark them as valid since we are passing in a silly function.
+ *
+ * This rule would return a default error message of "Invalid value" since we did not
+ * provide an errorMessage or errorMessageFunction
  */
-ritsu.addValidationRule("numeric-silly", sillyValidationFunction, "numeric");
+ritsu.addValidationRule("numeric", "numeric-silly", sillyValidationFunction);
 
 /*
  * Update the existing standard "numeric-whole" ValidationRule that comes by default in
- * ritsu.js to make it use our silly validation function we wrote instead when validating
- * an input element with the "numeric-whole" class.
+ * ritsu.js to make it use our silly validation function we wrote instead
+ *
+ * This rule would return the error message of "Cool beans"
  */
-ritsu.addValidationRule("numeric-whole", sillyValidationFunction);
+ritsu.addValidationRule("numeric", "numeric-whole", sillyValidationFunction, "Cool beans");
+
+/*
+ * Create a new rule object literal to validate all inputs with a class of "numeric-silly".
+ * If it fails validation, the error message of "Too silly" will be displayed when applicable.
+ */
+var newRule = {ruleType: "numeric", ruleClass: "numeric-silly", validationFunction: sillyValidationFunction, errorMessage: "Too silly"};
+ritsu.addValidationRule(newRule);
+
 ```
 
-#### Adding Multiple ValidationRules:
+###### Adding Multiple ValidationRules:
 ```javascript
 
 var sillyValidationFunction = function(element) {return true};
 
 ritsu.addValidationRule([
-  {ruleClass: "numeric-silly", validationFunction: sillyValidationFunction, ruleType: "numeric"}, //add rule
-  {ruleClass: "numeric-silly2", validationFunction: sillyValidationFunction, ruleType: "numeric"}, //add rule
-  {ruleClass: "numeric-whole", validationFunction: sillyValidationFunction}, //update rule
+  {ruleType: "numeric", ruleClass: "numeric-silly", validationFunction: sillyValidationFunction}, //add rule
+  {ruleType: "numeric", ruleClass: "numeric-silly2", validationFunction: sillyValidationFunction}, //add rule
+   //update rule since "numeric-whole" already exists
+  {ruleType: "numeric", ruleClass: "numeric-whole", validationFunction: sillyValidationFunction}
 ]);
 
 ```

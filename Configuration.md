@@ -39,7 +39,7 @@ When calling the `ritsu.validate()` method, invalid input fields will have the `
 When calling the `ritsu.validate()` method, invalid input fields will have an error message automatically applied to it if set to true. By default it is set to false, meaning the `ritsu.showErrorMessages()` method will have to be called manually.
 
 ### validationRules [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
-- type: `Array` of [`ValidationRule`s](https://github.com/NYPD/ritsu.js/wiki/Types#validationrule)
+- type: `Array` of [`ValidationRule`](https://github.com/NYPD/ritsu.js/wiki/Types#validationrule)s
 - default: `undefined`
 
 When initializing ritsu.js you have the option of adding additional validation rules or overwriting the standard [validation rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) provided. See the [ValidationRule type](https://github.com/NYPD/ritsu.js/wiki/Types#validationrule) section for more information.
@@ -70,10 +70,11 @@ var newNumericWholeValidation = function(element) {return true};
 
 ritsu.initialize({
   validationRules: [
-    {ruleType: "numeric", ruleClass: "numeric-odd", validationFunction: oddValidation},
-    {ruleType: "numeric", ruleClass: "numeric-even", validationFunction: evenValidation},
+    {ruleType: "numeric", ruleClass: "numeric-odd", validationFunction: oddValidation, errorMessage: 'Needs to be odd'},
+    {ruleType: "numeric", ruleClass: "numeric-even", validationFunction: evenValidation, errorMessage: 'Needs to be even'},
     //overwrite this rule with our new validation
-    {ruleClass: "numeric-whole", validationFunction: newNumericWholeValidation}
+    //This rule will get a default error message of "Invalid value"
+    {ruleType: "numeric", ruleClass: "numeric-whole", validationFunction: newNumericWholeValidation}
   ]
 });
 ```
