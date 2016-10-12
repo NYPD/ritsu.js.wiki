@@ -184,8 +184,6 @@ Validates to make sure it is a four digit number.
 ### jQuery Datepicker
 This validation rule is only for the jQuery UI [date picker](https://jqueryui.com/datepicker/) plugin. Attempting to run this rule on a non jQuery UI [Datepicker](https://jqueryui.com/datepicker/) will result in JavaScript exceptions.
 
-**Note:** Although not number, this default [ValidationRule](https://github.com/NYPD/ritsu.js/wiki/Types#validationrule) has custom logic to handle the `min` and `max` HTML attributes.
-
 **Rule Type:**  
 `numeric`  
 **Rule Name:**  
