@@ -198,6 +198,7 @@ return isValid;
 ```
 **Description:**  
 Checks to make sure the user has selected a date from the date picker. If there is any date constraints, those should be implemented in the date picker, to appropriately show the user what they can select.  
+
 **Valid Values:**
 - 10/02/1990
 - 12/12/2014
