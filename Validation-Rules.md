@@ -197,7 +197,7 @@ var isValid = $element.datepicker('getDate') !== null;
 return isValid;
 ```
 **Description:**  
-Checks to make sure the user has selected a date from the date picker. If the `data-no-past-date` attribute is provided, it then checks to make sure the date the user selected is the current present day or a date in the future (Time is not accounted for. Just year, month, and day).  
+Checks to make sure the user has selected a date from the date picker. If there is any date constraints, those should be implemented in the date picker, to appropriately show the user what they can select.  
 **Valid Values:**
 - 10/02/1990
 - 12/12/2014
