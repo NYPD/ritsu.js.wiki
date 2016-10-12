@@ -190,48 +190,11 @@ This validation rule is only for the jQuery UI [date picker](https://jqueryui.co
 `numeric`  
 **Rule Name:**  
 `numeric-jquery-datepicker`  
-**Optional Input Attributes:**  
-- `data-no-past-date`
-  -  If present, this Boolean attribute indicates that the user can not select a date in the past. Only the current date or forward.
-- `min`
-  - This attribute specifies the minimum (UNIX time in milliseconds) date the user can select from the Datepicker. Keep in mind Datepicker widget does not does not account for time (hours, minutes, seconds).
-- `max`
-  - This attribute specifies the maximum (UNIX time in milliseconds) date the user can select from the Datepicker. Keep in mind Datepicker widget does not does not account for time (hours, minutes, seconds).
 
 **Validation Rule:**  
 ```javascript
 var $element = $(element);
 var isValid = $element.datepicker('getDate') !== null;
-
-if (!isValid) return isValid; //Its not valid, no point to validate it more
-
-var dateSelectedInMillis = $element.datepicker('getDate').getTime();
-var isNoPastDate = element.hasAttribute('data-no-past-date');
-
-if (isNoPastDate) {
-  var date = new Date();
-  var dateWithNoTime = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  isValid = dateSelectedInMillis >= dateWithNoTime.getTime();
-}
-
-if (!isValid) return isValid; //Its not valid, no point to validate it more
-
-var minAttr = element.getAttribute('min');
-var maxAttr = element.getAttribute('max');
-
-var minLimit = (minAttr === '' || minAttr === null) ? null : Number(minAttr);
-var maxLimit = (maxAttr === '' || maxAttr === null) ? null : Number(maxAttr);
-
-var hasMinLimit = minLimit !== null;
-var hasMaxLimit = maxLimit !== null;
-
-if (hasMinLimit && hasMaxLimit) {
-  isValid = dateSelectedInMillis >= minLimit || dateSelectedInMillis <= maxLimit;
-} else if (hasMinLimit) {
-  isValid = dateSelectedInMillis >= minLimit;
-} else if (hasMaxLimit) {
-  isValid = dateSelectedInMillis <= maxLimit;
-}
 
 return isValid;
 ```
