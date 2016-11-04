@@ -1,3 +1,17 @@
+### [v0.2.0](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0) (2016-10-12)
+#### Highlights
+- Ability to add or overwrite validation rules
+- Validation rules now have error messages tied to them
+- Ability to add validation and custom error messages in the HTML element
+- Lots of bug fixes thanks to eslint (Still need a testing framework)
+
+#### Migration Considerations
+- The previous `numeric-date-picker` rule class has been renamed to `numeric-jquery-date`. 
+- The new numeric-jquery-date rule does not handle `min`/`max` and `data-no-past-date` anymore. This is to be implemented in the date picker.
+- Removed `numeric-monetary` validation rule as it was pretty much the same thing as `numeric-decimal`. Use that instead.
+
+See [Milestone v0.2.0](https://github.com/NYPD/ritsu.js/milestone/4?closed=1) for issues closed.
+
 ### [v0.2.0-beta](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0-beta) (2016-10-06)
 #### Highlights
 
