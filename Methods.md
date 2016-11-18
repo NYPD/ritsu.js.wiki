@@ -139,7 +139,7 @@ It will then loop through all the elements checking to see if they pass the appr
 
 A boolean is returned at the very end indicating if whether the **all** the elements were valid or not.
 
-**Note:** At the moment only `input[type="text"]`, `select`, and `textarea` gets validated. New input types in HTML are not currently supported and checkboxes/radios are not validated to make sure they are selected/checked or not.
+**Note:** At the moment only `input[type="text"]`, `select`, and `textarea` gets validated. New input types in HTML5 are not currently supported and checkboxes/radios are only validated to make sure they are selected/checked or not.
 
 #### Example:
 ```html
@@ -453,7 +453,7 @@ Parameter: ruleClass <br>
 Type: `Array` of `strings` <br>
 Description: Returns the **first** [`ValidationRule`](https://github.com/NYPD/ritsu.js/wiki/Types#validationrules) found in the current set of validation rules using the `ruleClass` property. If no valdiation rule is found it returns `null`.
 
-When calling this method with an `array` of html classes, **the first rule match** it finds will be returned, not all the rules that match. This is provided as a helper method when you want to pass all of the input's HTML classes rather than parse it out. Otherwise this method simply finds and returns the validation rule that is currently active in ritsu.js. 
+When calling this method with an `array` of html classes, **the first rule match** it finds will be returned, not all the rules that match. This is provided as a helper method when you want to pass all of the input's HTML classes rather than parse it out. Otherwise this method simply finds and returns the validation rule that is currently active in ritsu.js.
 
 #### Example:
 ```javascript
