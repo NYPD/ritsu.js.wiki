@@ -41,11 +41,11 @@ $('input, textarea, select')
 ```
 Otherwise it will use whatever jQuery object selector was passed into it. e.g. `$(#cool-form .numeric-input)`. If you pass in a container selector instead, e.g. `$('form')`, ritsu.js will search for any inputs/textareas/selects within that container.
 
-It will then loop through all the elements to store all the current values of the particular element. If the element is of `type="radio"` or `type="checkbox"`, ritsu.js will store the current state of it (if it currently selected/checked). If the input is of `type="file"` it insteads stores a simple file hash of `file name + file size + file last modified`.
+It will then loop through all the elements to store all the current values of the particular element. If the element is of `type="radio"` or `type="checkbox"`, ritsu.js will store the current state of it (if it currently selected/checked). If the input is of `type="file"` it insteads stores a simple file hash of `file name + file size`.
 
-For example: `"cool-beans.png15231474375802413"`
+For example: `"cool-beans.png1523"`
 
-So the above example is a file name of "cool-beans.png" with a size of 1523 bytes and UNIX epoch timestamp of 1474375802413 milliseconds. If there is no file attached to the file input the file has will simple be `""`. To make sure this initial value for a file input matches at later time, make sure you set up the `data-simple-file-hash` attribute as described in the [.isFormDirty()](https://github.com/NYPD/ritsu.js/wiki/Methods#isFormDirty) method. It is possible for two completely different files two have the same simple file hash though unlikely. This solution was chosen to not have to mess around with the actual bits and bytes of the file.
+So the above example is a file name of "cool-beans.png" and with a size of 1523 bytes. If there is no file attached to the file input the file will simply be `undefined`. To make sure this initial value for a file input matches at later time, make sure you set up the `data-simple-file-hash` attribute as described in the [.isFormDirty()](https://github.com/NYPD/ritsu.js/wiki/Methods#isFormDirty) method. It is possible for two completely different files two have the same simple file hash though unlikely. This solution was chosen to not have to mess around with the actual bits and bytes of the file.
 
 ### Example:
 ```html
@@ -84,16 +84,14 @@ Otherwise it will use whatever jQuery object selector was passed into it. e.g. `
 
 It will then loop through all the elements checking its current value to the value previously stores using the [.storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeInitialFormValues). Remember to call that method at least once prior to calling this one or else you will get false positives. For more information on how certain types of inputs are stored see the [.storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeInitialFormValues) method.
 
-An extra step must potentially be done when comparing inputs of `type="file"`. If you have a form where users get to edit previously uploaded files, you will need to give that particular file input a data attribute of `data-simple-file-hash`. The value of that attribute will have to be a String hash of `file name + file size + file last modified`.
+An extra step must potentially be done when comparing inputs of `type="file"`. If you have a form where users get to edit previously uploaded files, you will need to give that particular file input a data attribute of `data-simple-file-hash`. The value of that attribute will have to be a String hash of `file name + file size`.
 
 * file name
   * Name of the file along with the extension e.g. "cool-beans.png"
 * file size
   * The size of the file in bytes
-* file last modified
-  * The UNIX epoch timestamp of when the file was last modified
 
-Failure to provide this data attribute in this particular scenario will result in ritsu.js flagging this input as dirty when in reality it might have never changed.
+Failure to provide this data attribute in this particular scenario will result in ritsu.js flagging this input as dirty when in reality it might have never changed. If you have no file specified on page load simply leave out the `data-simple-file-hash` or make it `data-simple-file-hash=""`.
 
 #### Example:
 ```html
