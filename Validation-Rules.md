@@ -8,7 +8,7 @@ At the moment there are 3 global rule attributes/classes that all validation rul
 - When a `pattern` HTML attribute is applied to the input element, validation of that input will run **only** against that pattern regex. See [this MDN doc](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-pattern) for more information.
 - When a `data-error-message` HTML attribute is added to the input, the error message specified in that attibute will overwrite whatever was specified in the particular rule (if any) that validated it.
 
-Exampled of the global attribute/classes:
+Examples of the global attribute/classes:
 ```html
 <!-- Valid input since there is no value and has an optional class -->
 <input class="numeric numeric-whole optional" type="text" value="" />
