@@ -101,7 +101,7 @@ Any case insensitive Roman character and digit.
 **Valid Values:**
 - Cool
 - C00l
-- 1337 sp34k
+- 1337sp34k
 
 ## Numeric Validation
 
