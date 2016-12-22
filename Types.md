@@ -1,6 +1,6 @@
 ## ValidationRule
 
-A ValidationRule object is a specific ritsu.js object that is used to validate a particular input element's value. It contains three fields:
+A ValidationRule object is a specific ritsu.js object that is used to validate a particular input element's value. It contains these fields:
 
   - ruleType
     - optional
