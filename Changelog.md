@@ -1,3 +1,20 @@
+### [v0.2.2](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.2) (2016-12-7)
+#### Highlights
+
+- Fixed issue where ritsu was removing non-error .help-block spans when used in Bootstrap applications
+
+See [Milestone v0.2.2](https://github.com/NYPD/ritsu.js/milestone/7?closed=1) for issues closed
+
+### [v0.2.1](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.1) (2016-11-27)
+#### Highlights
+
+- Minor fixes to `<input type="file" />` handling
+
+#### Migration Considerations
+- If you were relying on `date-modified` before for file inputs dirty checking, this is now gone.
+
+See [Milestone v0.2.1](https://github.com/NYPD/ritsu.js/milestone/6?closed=1) for issues closed.
+
 ### [v0.2.0](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0) (2016-10-12)
 #### Highlights
 - Ability to add or overwrite validation rules
