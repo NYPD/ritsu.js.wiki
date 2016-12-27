@@ -187,7 +187,7 @@ This validation rule is only for the jQuery UI [date picker](https://jqueryui.co
 **Rule Type:**  
 `numeric`  
 **Rule Name:**  
-`numeric-jquery-datepicker`  
+`numeric-jquery-date`  
 
 **Validation Rule:**  
 ```javascript
