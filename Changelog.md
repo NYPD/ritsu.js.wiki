@@ -1,3 +1,12 @@
+## [v0.2.3](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.3) (2016-12-28)
+#### Highlights
+
+- Fixed jQuery dependency issue that was checking for both `$` and `jQuery` rather than either or
+- Fixed issue where numeric inputs with both min and max attributes were not being validated for both conditions properly
+- First iteration of a test suite added. Run ritsu tests by calling `npm test` or `npm nyan`
+
+See [Milestone v0.2.3](https://github.com/NYPD/ritsu.js/milestone/9?closed=1) for issues closed.
+
 ### [v0.2.2](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.2) (2016-12-7)
 #### Highlights
 
