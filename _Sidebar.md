@@ -1,5 +1,4 @@
 **[Home](https://github.com/NYPD/ritsu.js/wiki)** <br>
-**[Changelog](https://github.com/NYPD/ritsu.js/wiki/Changelog)** <br>
 **[Configuration](https://github.com/NYPD/ritsu.js/wiki/Configuration)** <br>
 **[Types](https://github.com/NYPD/ritsu.js/wiki/Types)** <br>
 **[Methods](https://github.com/NYPD/ritsu.js/wiki/Methods)** <br>
