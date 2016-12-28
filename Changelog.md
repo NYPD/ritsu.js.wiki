@@ -1,4 +1,4 @@
-## [v0.2.3](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.3) (2016-12-28)
+### [v0.2.3](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.3) (2016-12-28)
 #### Highlights
 
 - Fixed jQuery dependency issue that was checking for both `$` and `jQuery` rather than either or
