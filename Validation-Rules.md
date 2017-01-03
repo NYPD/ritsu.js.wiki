@@ -116,7 +116,7 @@ Any case insensitive Roman character and digit.
 ```
 **Description:**  
 One or more non space charater + literal `@`, + One or more non space charater + literal `.` + One or more non space charater.
-It does not check tld nor special charater validity.  
+It does not check tld nor special character validity.  
 **Valid Values:**
 - a@a.a
 - bob@google.com
