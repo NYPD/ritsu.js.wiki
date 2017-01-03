@@ -383,7 +383,7 @@ Parameter: rules <br>
 Type: `Array` <br>
 Description: An array of [ValidationRule](https://github.com/NYPD/ritsu.js/wiki/Types#validationrules) objects
 
-Ideally the default rules in ritsu.js should be able to cover most validation scenarios. However, if the need for a custom validation arises, the `.addValidationRule()` method will allow you to add an additional rule(s) to be used during the main `ritsu.validate()` operation. If there is a few one-off inputs that need a particular validation rule or a particular rule error message, consider using the global validation rule input attributes [`pattern `]() and [`data-error-message`]()
+Ideally the default rules in ritsu.js should be able to cover most validation scenarios. However, if the need for a custom validation arises, the `.addValidationRule()` method will allow you to add an additional rule(s) to be used during the main `ritsu.validate()` operation. If there is a few one-off inputs that need a particular validation rule or a particular rule error message, consider using the global validation rule input attributes `pattern`and `data-error-message`. More info on those attributes can be found [here.](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#general-info)
 
 Note: When trying to add a new rule but the `ruleClass` identifier already  exists in ritsu.js, ritsu.js will simply overwrite that rule with whatever you you passed in.
 
