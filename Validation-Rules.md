@@ -45,26 +45,6 @@ There are two different rule types: `"alpha"` and `"numeric"`. Most of the defau
 
 ## Alpha Validation
 
-### Zip Code
-
-**Rule Type:**  
-`alpha`  
-**Rule Name:**  
-`alpha-zip`  
-**Validation Rule:**
-
-```javascript
-/(^\d{5}([\s-]?\d{4})?$)|(^[ABCEGHJKLMNPRSTVXY]{1}\d{1}[A-Z]{1} ?\d{1}[A-Z]{1}\d{1}$)/.test(value);
-```
-**Description:**  
-Matches all Canadian or American postal codes with different formats. For USA it is: any 5 digits followed optionally by an optional space or dash or empty string and any 4 digits after the optional space or dash. For Canada it is: certain capital letters (only one), any digit (only one), any capital letter (only one), optional space, any digit (only one), any capitol letter (only one), and and digit (only one).  
-**Valid Values:**
-
-- 19608
-- 19608-8911
-- A9C1A1
-- A9C 1A1
-
 ### Alpha Only
 
 **Rule Type:**  
@@ -85,6 +65,26 @@ Any case insensitive Roman character with periods, dashes, and spaces.
 - cool beans
 - mr. beans
 
+### Zip Code
+
+**Rule Type:**  
+`alpha`  
+**Rule Name:**  
+`alpha-zip`  
+**Validation Rule:**
+
+```javascript
+/(^\d{5}([\s-]?\d{4})?$)|(^[ABCEGHJKLMNPRSTVXY]{1}\d{1}[A-Z]{1} ?\d{1}[A-Z]{1}\d{1}$)/.test(value);
+```
+**Description:**  
+Matches all Canadian or American postal codes with different formats. For USA it is: any 5 digits followed optionally by an optional space or dash or empty string and any 4 digits after the optional space or dash. For Canada it is: certain capital letters (only one), any digit (only one), any capital letter (only one), optional space, any digit (only one), any capitol letter (only one), and and digit (only one).  
+**Valid Values:**
+
+- 19608
+- 19608-8911
+- A9C1A1
+- A9C 1A1
+
 ### Alphanumeric
 
 **Rule Type:**  
@@ -102,6 +102,26 @@ Any case insensitive Roman character and digit.
 - Cool
 - C00l
 - 1337sp34k
+
+### Alpha Email
+
+**Rule Type:**  
+`alpha`  
+**Rule Name:**  
+`alpha-email`  
+**Validation Rule:**
+
+```javascript
+/^(\S+@\S+\.\S+)$/.test(element.value);
+```
+**Description:**  
+One or more non space charater + literal `@`, + One or more non space charater + literal `.` + One or more non space charater.
+It does not check tld nor special charater validity.  
+**Valid Values:**
+- a@a.a
+- bob@google.com
+- cool-beans@beans.com.uk
+- $#%@$%@$.com
 
 ## Numeric Validation
 
