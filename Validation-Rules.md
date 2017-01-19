@@ -4,7 +4,8 @@ There are various default validation rules set up in ritsu.js. All validation is
 
 At the moment there are 3 global rule attributes/classes that all validation rules takes into consideration:
 
-- When a `optional` HTML class is defined on a element, no validation will occur **if and only if** it has no value or an `""` (empty string).
+- When **NO** `required` HTML attribute is defined on a element, validation will still occur **if and only if** it has no value or an `""` (empty string).
+  - This means by default all input or select elements are optional unless otherwise specified by the `required` attribute
 - When a `pattern` HTML attribute is applied to the input element, validation of that input will run **only** against that pattern regex. See [this MDN doc](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-pattern) for more information.
 - When a `data-error-message` HTML attribute is added to the input, the error message specified in that attibute will overwrite whatever was specified in the particular rule (if any) that validated it.
 
@@ -51,13 +52,22 @@ There are two different rule types: `"alpha"` and `"numeric"`. Most of the defau
 `alpha`  
 **Rule Name:**  
 `alpha-only`  
+**Optional Input Attributes:**
+- `data-no-space`
+  - If present, this Boolean attribute indicates the input value should not have any space characters.
+
 **Validation Rule:**
 
 ```javascript
-/^([A-Za-z\s\.\-])+$/.test(value);
+var noSpace = element.hasAttribute('data-no-space');
+
+var alphaOnlyRegexString = '^([A-Za-z@\.\-])+$';
+var alphaOnlyRegex = new RegExp(alphaOnlyRegexString.replace(/@/g, noSpace ? '' : '\\s'));
+
+alphaOnlyRegex.test(value);
 ```
 **Description:**  
-Any case insensitive Roman character with periods, dashes, and spaces.  
+Any case insensitive Roman character with periods, dashes, and spaces (If allowed).  
 **Valid Values:**
 
 - cool
@@ -91,17 +101,25 @@ Matches all Canadian or American postal codes with different formats. For USA it
 `alpha`  
 **Rule Name:**  
 `alpha-numeric`  
-**Validation Rule:**
+**Optional Input Attributes:**
+- `data-no-space`
+  - If present, this Boolean attribute indicates the input value should not have any space characters.
 
+**Validation Rule:**
 ```javascript
-/^([a-zA-Z0-9]+)$/.test(value);
+var noSpace = element.hasAttribute('data-no-space');
+var alphaNumericRegexString = '^([a-zA-Z0-9@]+)$';
+var alphaNumericRegex = new RegExp(alphaNumericRegexString.replace(/@/g, noSpace ? '' : '\\s'));
+
+alphaNumericRegex.test(value);
 ```
 **Description:**  
-Any case insensitive Roman character and digit.  
+Any case insensitive Roman character, digit, and space (If allowed).  
 **Valid Values:**
 - Cool
 - C00l
 - 1337sp34k
+- I l1ke numn3r5
 
 ### Alpha Email
 
