@@ -11,16 +11,19 @@ At the moment there are 3 global rule attributes/classes that all validation rul
 
 Examples of the global attribute/classes:
 ```html
-<!-- Valid input since there is no value and has an optional class -->
-<input class="numeric numeric-whole optional" type="text" value="" />
+<!-- Valid input since there is no value and is not required -->
+<input class="numeric numeric-whole" type="text" value="" />
+
+<!-- Invalid input since there is a value even if it is not required -->
+<input class="numeric numeric-whole" type="text" value="coolValue" />
 
 <!-- When validated, for this element to pass validation the value has to match "abc".
 The normal numeric-whole rule does not get run -->
-<input class="numeric numeric-whole optional" type="text" pattern="abc" />
+<input class="numeric numeric-whole" type="text" pattern="abc" required />
 
 <!-- If this numeric-whole input failed validation, the error message "Ya dun goofed"
  gets displayed rather than the default for that rule -->
-<input class="numeric numeric-whole optional" type="text" data-error-message="Ya dun goofed" />
+<input class="numeric numeric-whole" type="text" data-error-message="Ya dun goofed" required/>
 ```
 
 To specify a validation rule to be run against a particular element, two HTML classes must be added: `rule-type` and `rule-name`.
