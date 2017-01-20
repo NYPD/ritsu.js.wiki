@@ -36,12 +36,13 @@ e.g:
 
 `numeric` is the rule type and `numeric-whole` is the rule name.
 
-If an element does not contain any validation rule classes, it will **not be** validated when calling the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method with two exceptions:
+If an element does not contain any validation rule classes, it will still be validated when calling the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method under a few conditions:
 
+**First:** If an element has no rule-type and rule-class and has a `required` attribute, it will still be validated to make sure the value if not empty.
 
-**First:** If the element is of type `<select>`, no validation classes are needed in the class attribute. The element will only be validated to make sure what the user selected is not `""` (empty string).
+**Second:** If the element is of type `<select>` and has a `required` attribute, no validation classes are needed in the class attribute. The element will only be validated to make sure what the user selected is not `""` (empty string).
 
-**Second:** If the input element has a rule-type of `"numeric"` and has no rule-name class specified for some reason, it will validate any `min` or `max` attributes provided and that's it.
+**Third:** If the input element has a rule-type of `"numeric"` and has no rule-name class specified for some reason, it will validate any `min` or `max` attributes provided and that's it.
 
 # Default Rules
 
