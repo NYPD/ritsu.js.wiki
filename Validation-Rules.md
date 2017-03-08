@@ -2,6 +2,16 @@
 
 There are various default validation rules set up in ritsu.js. All validation is done by testing the element's value against a particular validation rule.
 
+#### How To
+To specify a validation rule to be run against a particular element, two HTML classes must be added: `rule-type` and `rule-name`. e.g:
+
+```html
+<input class="numeric numeric-whole" type="text"/>
+```
+
+`numeric` is the rule type and `numeric-whole` is the rule name.
+
+#### Global Rules
 At the moment there are 3 global rule attributes/classes that all validation rules takes into consideration:
 
 - When **NO** `required` HTML attribute is defined on a element, validation will still occur **if and only if** it has no value or an `""` (empty string).
@@ -26,23 +36,22 @@ The normal numeric-whole rule does not get run -->
 <input class="numeric numeric-whole" type="text" data-error-message="Ya dun goofed" required/>
 ```
 
-To specify a validation rule to be run against a particular element, two HTML classes must be added: `rule-type` and `rule-name`.
+#### Input Support
+ritsu.js supports almost any input type availible including any new fancy HTML 5 inputs. If as long as the input contains a `value` atrribute, ritsu will be able to validate it with any rules specified.
 
-e.g:
+The only input with a `value` attribute that does not get validated is the `type="hidden"` input. Hidden input are not controlled directly by the user which in result there is no need to validate in the front-end.
 
-```html
-<input class="numeric numeric-whole" type="text"/>
-```
+The `type="file"` input does get validated, but no validation class/rule gets run on it. ritsu.js only checks to see that if the input is required it should contain either a `data-simple-file-hash` or an actual file attached to it. See [.storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeinitialformvalues) for more information regarding the `data-simple-file-hash` attribute.
 
-`numeric` is the rule type and `numeric-whole` is the rule name.
+#### Other
 
 If an element does not contain any validation rule classes, it will still be validated when calling the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method under a few conditions:
 
-**First:** If an element has no rule-type and rule-class and has a `required` attribute, it will still be validated to make sure the value if not empty.
+- **First:** If an element has no rule-type and rule-class and has a `required` attribute, it will still be validated to make sure the value if not empty.
 
-**Second:** If the element is of type `<select>` and has a `required` attribute, no validation classes are needed in the class attribute. The element will only be validated to make sure what the user selected is not `""` (empty string).
+- **Second:** If the element is of type `<select>` and has a `required` attribute, no validation classes are needed in the class attribute. The element will only be validated to make sure what the user selected is not `""` (empty string).
 
-**Third:** If the input element has a rule-type of `"numeric"` and has no rule-name class specified for some reason, it will validate any `min` or `max` attributes provided and that's it.
+- **Third:** If the input element has a rule-type of `"numeric"` and has no rule-name class specified for some reason, it will validate any `min` or `max` attributes provided and that's it.
 
 # Default Rules
 
