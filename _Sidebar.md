@@ -21,7 +21,7 @@
 - [Alpha Only](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#alpha-only)
 - [Zip Code](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#zip-code)
 - [Alphanumeric](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#alphanumeric)
-- [Alpha Email] (https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#alpha-email)
+- [Alpha Email](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#alpha-email)
 
 
 [_Numeric Validation_](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#numeric-validation)
