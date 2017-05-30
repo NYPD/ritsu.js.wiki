@@ -463,7 +463,7 @@ var sillyValidationFunction = function(element) {return true};
  * This rule would return a default error message of "Invalid value" since we did not
  * provide an errorMessage or errorMessageFunction
  */
-ritsu.addValidationRule("numeric", "numeric-silly", sillyValidationFunction);
+ritsu.rules.addValidationRule("numeric", "numeric-silly", sillyValidationFunction);
 
 /*
  * Update the existing standard "numeric-whole" ValidationRule that comes by default in
@@ -471,14 +471,14 @@ ritsu.addValidationRule("numeric", "numeric-silly", sillyValidationFunction);
  *
  * This rule would return the error message of "Cool beans"
  */
-ritsu.addValidationRule("numeric", "numeric-whole", sillyValidationFunction, "Cool beans");
+ritsu.rules.addValidationRule("numeric", "numeric-whole", sillyValidationFunction, "Cool beans");
 
 /*
  * Create a new rule object literal to validate all inputs with a class of "numeric-silly".
  * If it fails validation, the error message of "Too silly" will be displayed when applicable.
  */
 var newRule = {ruleType: "numeric", ruleClass: "numeric-silly", validationFunction: sillyValidationFunction, errorMessage: "Too silly"};
-ritsu.addValidationRule(newRule);
+ritsu.rules.addValidationRule(newRule);
 
 ```
 
@@ -487,7 +487,7 @@ ritsu.addValidationRule(newRule);
 
 var sillyValidationFunction = function(element) {return true};
 
-ritsu.addValidationRule([
+ritsu.rules.addValidationRule([
   {ruleType: "numeric", ruleClass: "numeric-silly", validationFunction: sillyValidationFunction}, //add rule
   {ruleType: "numeric", ruleClass: "numeric-silly2", validationFunction: sillyValidationFunction}, //add rule
    //update rule since "numeric-whole" already exists
@@ -520,5 +520,5 @@ var numericWholeRule = ritsu.rules.getRuleByRuleClass('numeric-whole');
 var elementClassString = element.getAttribute('class');
 var elementClasses = elementClassString.split(' '); //Not null safe
 
-var elementRule = rules.getRuleByRuleClass(elementClasses);
+var elementRule = ritsu.rules.getRuleByRuleClass(elementClasses);
 ```
