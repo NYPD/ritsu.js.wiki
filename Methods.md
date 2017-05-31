@@ -73,6 +73,14 @@ For example: `"cool-beans.png1523"`
 
 So the above example is a file name of "cool-beans.png" and with a size of 1523 bytes. If there is no file attached to the file input the file will simply be `undefined`. To make sure this initial value for a file input matches at later time, make sure you set up the `data-simple-file-hash` attribute as described in the [.isFormDirty()](https://github.com/NYPD/ritsu.js/wiki/Methods#isFormDirty) method. It is possible for two completely different files two have the same simple file hash though unlikely. This solution was chosen to not have to mess around with the actual bits and bytes of the file.
 
+These values are then stored on the element itself in a [data] attribute `data-initial-value=""`. One can access this value anytime by doing:
+
+```javascript
+   element.getAttribute('data-initial-value');
+```
+
+In fact, this is how ritsu interacts with this value in the [isformdirty()](#isformdirty), [getInitialFormValue()](#getInitialFormValue), and [resetIntialFormValues()](#resetIntialFormValues) methods.
+
 ### Example:
 ```html
 <form id="user-form">
