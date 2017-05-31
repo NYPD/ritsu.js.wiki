@@ -61,11 +61,9 @@ Otherwise it will use whatever object selector was passed into it.
 
 > e.g. `$(#cool-form .numeric-input)` / `document.querySelector('input')` / `.class-name`.
 
-If you pass in a container selector instead,
+If you pass in a container selector instead, ritsu.js will search for any inputs/textareas/selects within that container.
 
 > e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
-
-ritsu.js will search for any inputs/textareas/selects within that container.
 
 It will then loop through all the elements to store all the current values of the particular element. If the element is of `type="radio"` or `type="checkbox"`, ritsu.js will store the current state of it (if it currently selected/checked). If the input is of `type="file"` it insteads stores a simple file hash of `file name + file size`.
 
@@ -120,8 +118,54 @@ Description: A CSS element selector
 
 ritsu.js will return the intial value of the particular element passed in as the arguement as a `String`. If the element is a `type="radio"` or `type="checkbox"`, the words "true" or "false" will be returned depending if the elements where checked/selected. If the element is a `type="file"` the simple file hash will be returned. More information on the file hash can be found in the [.storeInitialFormValues()](#storeinitialformvalues) description.
 
-> This method works like other ritsu methods in what arguements it accepts, however, the three listed above are highly reccomended. For example, one can call this method without passing any arguement. In which case ritsu will find all the form inputs on the DOM and then rerutn the *first* initial value for the array of form inputs it found which is or is not (prob not) the element you wanted to get the initial value for. Please just specify a particlar single element.
+> This method works like other ritsu methods in what arguements it accepts, however, the three listed above are highly reccomended. For example, one can call this method without passing any arguement. In which case ritsu will find all the form inputs on the DOM and then return the **first** initial value for the array of form inputs it found which is or is not (prob not) the element you wanted to get the initial value for. Please just specify a particlar single element.
 
+## .resetIntialFormValues()
+> returns the `ritsu` object itself
+
+### _.resetIntialFormValues()_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+This signature does not accept any arguments.
+
+### _.resetIntialFormValues($selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: $selector <br>
+Type: jQuery `Object` <br>
+Description: A jQuery object containing form elements
+
+### _.resetIntialFormValues(element)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: element <br>
+Type: HTML `Element` <br>
+Description: An object of the DOM
+
+### _.resetIntialFormValues(elementArray)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: element <br>
+Type: HTML Element `Array` <br>
+Description: An object array / []
+
+### _.resetIntialFormValues(selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: element <br>
+Type: CSS `Selector` <br>
+Description: A CSS element selector
+
+---
+
+When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using:
+```javascript
+document.querySelectorAll('input, textarea, select');
+```
+Otherwise it will use whatever object selector was passed into it.
+
+> e.g. `$(#cool-form .numeric-input)` / `document.querySelector('input')` / `.class-name`.
+
+If you pass in a container selector instead, ritsu.js will search for any inputs/textareas/selects within that container.
+
+> e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
+
+It will then loop through all the elements reverting the elements value to its intial value based on when [.storeInitialFormValues](#storeInitialFormValues) was called. If the element is a `type="radio"` or `type="checkbox"`, the checked/selected state will be reverted back. If the element is a `type="file"` it will be **completely reset** and all file data removed regardless of what the intial value / file hash was. This is in part due to security reasons of modying files in the javascript.
 
 ## .isFormDirty()
 > returns a javascript `boolean`
@@ -164,11 +208,9 @@ Otherwise it will use whatever object selector was passed into it.
 
 > e.g. `$(#cool-form .numeric-input)` / `document.querySelector('input')` / `.class-name`.
 
-If you pass in a container selector instead,
+If you pass in a container selector instead, ritsu.js will search for any inputs/textareas/selects within that container.
 
 > e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
-
-ritsu.js will search for any inputs/textareas/selects within that container.
 
 It will then loop through all the elements checking its current value to the value previously stores using the [.storeInitialFormValues()](#storeInitialFormValues). Remember to call that method at least once prior to calling this one or else you will get false positives. For more information on how certain types of inputs are stored see the [.storeInitialFormValues()](#storeInitialFormValues) method.
 
@@ -241,11 +283,9 @@ Otherwise it will use whatever object selector was passed into it.
 
 > e.g. `$(#cool-form .numeric-input)` / `document.querySelector('input')` / `.class-name`.
 
-If you pass in a container selector instead,
+If you pass in a container selector instead, ritsu.js will search for any inputs/textareas/selects within that container.
 
 > e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
-
-ritsu.js will search for any inputs/textareas/selects within that container.
 
 It will then loop through all the elements checking to see if they pass the appropriate validation using the validation classes descibed in the [Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) page. If an element does not pass validation ritsu.js will mark that element as invalid internally. After all the elements run through validation, ritsu.js will then call [markInvalidFields()](#markInvalidFields)  and/or [showErrorMessages()](#showErrorMessages) depending on whether or not the `autoMarkInvalidFields` and `autoShowErrorMessages` from the [initialize()](#initialize) method are set to true or not.
 
@@ -315,11 +355,9 @@ Otherwise it will use whatever object selector was passed into it.
 
 > e.g. `$(#cool-form .numeric-input)` / `document.querySelector('input')` / `.class-name`.
 
-If you pass in a container selector instead,
+If you pass in a container selector instead, ritsu.js will search for any inputs/textareas/selects within that container.
 
 > e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
-
-ritsu.js will search for any inputs/textareas/selects within that container.
 
 It will then loop through all the elements and either add or remove the `has-error` to each one depending on the results of the [.validate()](#validate) method.
 
@@ -426,11 +464,9 @@ Otherwise it will use whatever object selector was passed into it.
 
 > e.g. `$(#cool-form .numeric-input)` / `document.querySelector('input')` / `.class-name`.
 
-If you pass in a container selector instead,
+If you pass in a container selector instead, ritsu.js will search for any inputs/textareas/selects within that container.
 
 > e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
-
-ritsu.js will search for any inputs/textareas/selects within that container.
 
 It will then loop through all the elements appending an error message to each element depending on the results of the [.validate()](#validate) method.
 
