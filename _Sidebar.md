@@ -26,7 +26,6 @@
 
 [_Numeric Validation_](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#numeric-validation)
 - [Whole Number](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#whole-number)
-- [Monetary Amount](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#monetary-amount)
 - [Decimal Amount](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#decimal-amount)
 - [Full Year](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#full-year)
 - [jQuery Datepicker](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#jquery-datepicker)
