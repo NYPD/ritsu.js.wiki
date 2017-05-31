@@ -71,7 +71,7 @@ It will then loop through all the elements to store all the current values of th
 
 For example: `"cool-beans.png1523"`
 
-So the above example is a file name of "cool-beans.png" and with a size of 1523 bytes. If there is no file attached to the file input the file will simply be `undefined`. To make sure this initial value for a file input matches at later time, make sure you set up the `data-simple-file-hash` attribute as described in the [.isFormDirty()](https://github.com/NYPD/ritsu.js/wiki/Methods#isFormDirty) method. It is possible for two completely different files two have the same simple file hash though unlikely. This solution was chosen to not have to mess around with the actual bits and bytes of the file.
+So the above example is a file name of "cool-beans.png" and with a size of 1523 bytes. If there is no file attached to the file input the file will simply be `undefined`. To make sure this initial value for a file input matches at later time, make sure you set up the `data-simple-file-hash` attribute as described in the [.isFormDirty()](#isFormDirty) method. It is possible for two completely different files two have the same simple file hash though unlikely. This solution was chosen to not have to mess around with the actual bits and bytes of the file.
 
 These values are then stored on the element itself in a [data] attribute `data-initial-value=""`. One can access this value anytime by doing:
 
@@ -94,6 +94,34 @@ var $userFormInputs = $('#user-form input');
 //The value "50" will be stored
 ritsu.storeInitialFormValues($userFormInputs);
 ```
+
+## .getInitialFormValue()
+> returns a javascript `String`
+
+### _.getInitialFormValue($selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: $selector <br>
+Type: jQuery `Object` <br>
+Description: A jQuery object containing form elements
+
+### _.getInitialFormValue(element)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: element <br>
+Type: HTML `Element` <br>
+Description: An object of the DOM
+
+### _.getInitialFormValue(selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: element <br>
+Type: CSS `Selector` <br>
+Description: A CSS element selector
+
+---
+
+ritsu.js will return the intial value of the particular element passed in as the arguement as a `String`. If the element is a `type="radio"` or `type="checkbox"`, the words "true" or "false" will be returned depending if the elements where checked/selected. If the element is a `type="file"` the simple file hash will be returned. More information on the file hash can be found in the [.storeInitialFormValues()](#storeinitialformvalues) description.
+
+> This method works like other ritsu methods in what arguements it accepts, however, the three listed above are highly reccomended. For example, one can call this method without passing any arguement. In which case ritsu will find all the form inputs on the DOM and then rerutn the *first* initial value for the array of form inputs it found which is or is not (prob not) the element you wanted to get the initial value for. Please just specify a particlar single element.
+
 
 ## .isFormDirty()
 > returns a javascript `boolean`
@@ -142,7 +170,7 @@ If you pass in a container selector instead,
 
 ritsu.js will search for any inputs/textareas/selects within that container.
 
-It will then loop through all the elements checking its current value to the value previously stores using the [.storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeInitialFormValues). Remember to call that method at least once prior to calling this one or else you will get false positives. For more information on how certain types of inputs are stored see the [.storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeInitialFormValues) method.
+It will then loop through all the elements checking its current value to the value previously stores using the [.storeInitialFormValues()](#storeInitialFormValues). Remember to call that method at least once prior to calling this one or else you will get false positives. For more information on how certain types of inputs are stored see the [.storeInitialFormValues()](#storeInitialFormValues) method.
 
 An extra step must potentially be done when comparing inputs of `type="file"`. If you have a form where users get to edit previously uploaded files, you will need to give that particular file input a data attribute of `data-simple-file-hash`. The value of that attribute will have to be a String hash of `file name + file size`.
 
@@ -293,9 +321,9 @@ If you pass in a container selector instead,
 
 ritsu.js will search for any inputs/textareas/selects within that container.
 
-It will then loop through all the elements and either add or remove the `has-error` to each one depending on the results of the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method.
+It will then loop through all the elements and either add or remove the `has-error` to each one depending on the results of the [.validate()](#validate) method.
 
-Keep in mind that if you are using Bootstrap 3 in your project, to turn on the `useBootstrap3Stlying` flag in the [.initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize) method so the `has-error` class gets set at the `.form-group` element instead.
+Keep in mind that if you are using Bootstrap 3 in your project, to turn on the `useBootstrap3Stlying` flag in the [.initialize()](#initialize) method so the `has-error` class gets set at the `.form-group` element instead.
 
 #### Example:
 ###### Non-Bootstrap
@@ -404,11 +432,11 @@ If you pass in a container selector instead,
 
 ritsu.js will search for any inputs/textareas/selects within that container.
 
-It will then loop through all the elements appending an error message to each element depending on the results of the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method.
+It will then loop through all the elements appending an error message to each element depending on the results of the [.validate()](#validate) method.
 
 If not using Bootstrap 3, the error message will be appended to the closest `.error-label-container` parent as a `<label>`. If there is no `.error-label-container` parent, then the immediate parent of the element is selected instead. This label will have a `for=""` atrribute if the element contains a `id=""` attribute.
 
-Keep in mind that if you are using Bootstrap 3 in your project, to turn on the `useBootstrap3Stlying` flag in the [.initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize) method a `.help-block` span gets appended instead.
+Keep in mind that if you are using Bootstrap 3 in your project, to turn on the `useBootstrap3Stlying` flag in the [.initialize()](#initialize) method a `.help-block` span gets appended instead.
 
 #### Example:
 ###### Non-Bootstrap
