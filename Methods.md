@@ -211,7 +211,7 @@ If you pass in a container selector instead,
 
 ritsu.js will search for any inputs/textareas/selects within that container.
 
-It will then loop through all the elements checking to see if they pass the appropriate validation using the validation classes descibed in the [Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) page. If an element does not pass validation ritsu.js will mark that element as invalid internally. After all the elements run through validation, ritsu.js will then call [markInvalidFields()](https://github.com/NYPD/ritsu.js/wiki/Methods#markInvalidFields)  and/or [showErrorMessages()](https://github.com/NYPD/ritsu.js/wiki/Methods#showErrorMessages) depending on whether or not the `autoMarkInvalidFields` and `autoShowErrorMessages` from the [initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize) method are set to true or not.
+It will then loop through all the elements checking to see if they pass the appropriate validation using the validation classes descibed in the [Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) page. If an element does not pass validation ritsu.js will mark that element as invalid internally. After all the elements run through validation, ritsu.js will then call [markInvalidFields()](#markInvalidFields)  and/or [showErrorMessages()](#showErrorMessages) depending on whether or not the `autoMarkInvalidFields` and `autoShowErrorMessages` from the [initialize()](#initialize) method are set to true or not.
 
 A boolean is returned at the very end indicating if whether the **all** the elements were valid or not.
 
