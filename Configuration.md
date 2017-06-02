@@ -1,4 +1,17 @@
-By itself ritsu.js is set up with some default configuration, meaning it's good to go from the get-go. It uses the module-pattern to create sort of a "Singleton" that can be used anywhere throughout the application. If you need change any of the defaults, feel free to call the `ritsu.initialize(options....);` to change whatever you want.
+By itself ritsu.js is set up with some default configuration, meaning it's good to go from the get-go. It uses the module-pattern to create sort of a "Singleton" that can be used anywhere throughout the application. If you need change any of the defaults, feel free to call the `ritsu.initialize(options....);` to change whatever you want. If you would like to reset ritsu.js back to the original defaults, just call call the `initialize` method by passing and empty object like so:
+
+``` javascript
+
+//Change defaults
+ritsu.initialize({
+  useBootstrap3Stlying: true,
+  autoShowErrorMessages: true
+});
+
+//Reset to original defaults
+ritsu.initialize({});
+
+```
 
 ## Options
 ### useBootstrap3Stlying [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
