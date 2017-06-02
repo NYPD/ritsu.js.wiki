@@ -44,6 +44,14 @@ When calling the `ritsu.validate()` method, invalid input fields will have an er
 
 When initializing ritsu.js you have the option of adding additional validation rules or overwriting the standard [validation rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) provided. See the [ValidationRule type](https://github.com/NYPD/ritsu.js/wiki/Types#validationrule) section for more information.
 
+### messageCallback [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+- type: `function`
+- parameters: `(element, errorMessage)`
+- parameter types: `(HTML Element, String)`
+- default: `null`
+
+This is a function that is used when `ritsu.validate()` or `ritsu.showErrorMessages()` execute. When those methods execute a check will be made if a custom messageCallback was provided and if so it will loop through all the elements assocaited with those calls and call the messageCallback function with each element and its associated error messege. If there is **no error** for the particular element, `null` will be returned for the errorMessage.
+
 
 ## Example Configurations
 
@@ -76,5 +84,17 @@ ritsu.initialize({
     //This rule will get a default error message of "Invalid value"
     {ruleType: "numeric", ruleClass: "numeric-whole", validationFunction: newNumericWholeValidation}
   ]
+});
+```
+
+### Custom Message Callback
+``` javascript
+
+ritsu.initialize({
+  messageCallback: function(element, errorMessage) {
+    var errorDiv = element.parentNode.querySelector('.error-div');
+    var invalidElement = errorMessage !== null;
+    errorDiv.innerHTML = invalidElement? errorMessage: '';
+  }
 });
 ```
