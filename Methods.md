@@ -273,6 +273,16 @@ Parameter: element <br>
 Type: CSS `Selector` <br>
 Description: A CSS element selector
 
+### _.validate(`allOfTheAbove`, [messageCallback])_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: allOfTheAbove <br>
+Type: Either a jQuery `Object`, HTML `Element`, HTML Element `Array`, or a CSS `Selector` <br>
+Description: Whichever object the validate method takes in above besides undefined
+
+Parameter: messageCallback <br>
+Type: `function` <br>
+Description: An optional javascript function with the method signature of `(element, errorMessage)`. The first funtion paramater being an HTML element and the second being a `String`
+
 ---
 
 When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using:
@@ -287,7 +297,11 @@ If you pass in a container selector instead, ritsu.js will search for any inputs
 
 > e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
 
-It will then loop through all the elements checking to see if they pass the appropriate validation using the validation classes descibed in the [Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) page. If an element does not pass validation ritsu.js will mark that element as invalid internally. After all the elements run through validation, ritsu.js will then call [markInvalidFields()](#markInvalidFields)  and/or [showErrorMessages()](#showErrorMessages) depending on whether or not the `autoMarkInvalidFields` and `autoShowErrorMessages` from the [initialize()](#initialize) method are set to true or not.
+It will then loop through all the elements checking to see if they pass the appropriate validation using the validation classes descibed in the [Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) page. If an element does not pass validation ritsu.js will mark that element as invalid internally.
+
+If a messageCallback function was passed in, ritsu.js will then take the current element it is processing and pass it to that function along with its error message **if** that element it ivalid. If it is valid, `null` will be passed in for the errorMessage. For more information see the [configartion article.](https://github.com/NYPD/ritsu.js/wiki/Configuration#messageCallback-added-in-v120)
+
+If no messageCallback was provided, ritsu.js will then call [markInvalidFields()](#markInvalidFields)  and/or [showErrorMessages()](#showErrorMessages) depending on whether or not the `autoMarkInvalidFields` and `autoShowErrorMessages` from the [initialize()](#initialize) method are set to true or not.
 
 A boolean is returned at the very end indicating if whether the **all** the elements were valid or not.
 
