@@ -281,7 +281,7 @@ Description: Whichever object the validate method takes in above besides undefin
 
 Parameter: messageCallback <br>
 Type: `function` <br>
-Description: An optional javascript function with the method signature of `(element, errorMessage)`. The first funtion paramater being an HTML element and the second being a `String`
+Description: An optional javascript function with the method signature of `(element, errorMessage)`. The first function paramater being an HTML element and the second being a `String`
 
 ---
 
