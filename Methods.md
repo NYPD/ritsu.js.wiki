@@ -557,6 +557,46 @@ HTML after validation:
 </form>
 ```
 
+
+## .getErrorMessage()
+> returns the `String` error message string for the particular element
+
+### _.getErrorMessage($selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: $selector <br>
+Type: jQuery `Object` <br>
+Description: A jQuery object containing form elements
+
+### _.getErrorMessage(element)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: element <br>
+Type: HTML `Element` <br>
+Description: An object of the DOM.
+
+### _.getErrorMessage(elementArray)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: element <br>
+Type: HTML Element `Array` <br>
+Description: An object array / [].
+
+### _.getErrorMessage(selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: element <br>
+Type: CSS `Selector` <br>
+Description: A CSS element selector
+
+This method is used to retrieve the error message of a particular form input based on its rule css classes. If no parameters are passed in an exception will be thrown.
+
+Keep in mind this is the singular error message retrieval meaning that if the parameter you passed in results in multiple form inputs found, ritsu.js will blissfully ignore all but the first input it finds.
+
+#### Example:
+```javascript
+var coolInput = document.getElementByID('cool-input');
+var errorMessage = ritsu.getErrorMessage(coolInput);
+
+console.log(errorMessage);
+```
+
 # rules API
 The rules API gives you access and control to the rules storage that is used in validation. Simply access this API by calling `ritsu.rules` in your JavaScript code.
 
