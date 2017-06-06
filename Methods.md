@@ -468,6 +468,16 @@ Parameter: element <br>
 Type: CSS `Selector` <br>
 Description: A CSS element selector
 
+### _.showErrorMessages(`allOfTheAbove`, [messageCallback])_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: allOfTheAbove <br>
+Type: Either a jQuery `Object`, HTML `Element`, HTML Element `Array`, or a CSS `Selector` <br>
+Description: Whichever object the validate method takes in above besides undefined
+
+Parameter: messageCallback <br>
+Type: `function` <br>
+Description: An optional javascript function with the method signature of `(element, errorMessage)`. The first function paramater being an HTML element and the second being a `String`
+
 ---
 
 When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using:
@@ -482,7 +492,9 @@ If you pass in a container selector instead, ritsu.js will search for any inputs
 
 > e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
 
-It will then loop through all the elements appending an error message to each element depending on the results of the [.validate()](#validate) method.
+If a messageCallback function was passed in, ritsu.js will then take the current element it is processing and pass it to that function along with its error message **if** that element it ivalid. If it is valid, `null` will be passed in for the errorMessage. For more information see the [configartion article.](https://github.com/NYPD/ritsu.js/wiki/Configuration#messageCallback-added-in-v120)
+
+If no messageCallback was provided, it will loop through all the elements appending or removing an error message to each element depending on the results of the [.validate()](#validate) method.
 
 If not using Bootstrap 3, the error message will be appended to the closest `.error-label-container` parent as a `<label>`. If there is no `.error-label-container` parent, then the immediate parent of the element is selected instead. This label will have a `for=""` atrribute if the element contains a `id=""` attribute.
 
