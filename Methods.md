@@ -635,12 +635,15 @@ If you pass in a container selector instead, ritsu.js will search for any inputs
 
 > e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
 
-wt#### Example:
+#### Example:
 ```javascript
 var form = document.querySelector('form');
-var errorMessage = ritsu.getErrorMessages(form);
+var errorMessages = ritsu.getErrorMessages(form);
 
-console.log(errorMessage);
+errorMessages.forEach(function(errorMessage) {
+    console.log(errorMessage);
+});
+
 ```
 
 # rules API
