@@ -557,7 +557,6 @@ HTML after validation:
 </form>
 ```
 
-
 ## .getErrorMessage()
 > returns the `String` error message string for the particular element
 
@@ -593,6 +592,53 @@ Keep in mind this is the singular error message retrieval meaning that if the pa
 ```javascript
 var coolInput = document.getElementByID('cool-input');
 var errorMessage = ritsu.getErrorMessage(coolInput);
+
+console.log(errorMessage);
+```
+
+## .getErrorMessages()
+> returns an `Array` of `String` error messages for the particular element
+
+### _.getErrorMessages($selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: $selector <br>
+Type: jQuery `Object` <br>
+Description: A jQuery object containing form elements
+
+### _.getErrorMessages(element)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: element <br>
+Type: HTML `Element` <br>
+Description: An object of the DOM.
+
+### _.getErrorMessages(elementArray)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: element <br>
+Type: HTML Element `Array` <br>
+Description: An object array / [].
+
+### _.getErrorMessages(selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: element <br>
+Type: CSS `Selector` <br>
+Description: A CSS element selector
+
+This method is used to retrieve an array of error messages for a set of form inputs input based on its rule css classes. When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using:
+```javascript
+document.querySelectorAll('input, textarea, select');;
+```
+Otherwise it will use whatever object selector was passed into it.
+
+> e.g. `$(#cool-form .numeric-input)` / `document.querySelector('input')` / `.class-name`.
+
+If you pass in a container selector instead, ritsu.js will search for any inputs/textareas/selects within that container.
+
+> e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
+
+wt#### Example:
+```javascript
+var form = document.querySelector('form');
+var errorMessage = ritsu.getErrorMessages(form);
 
 console.log(errorMessage);
 ```
