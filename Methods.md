@@ -646,6 +646,59 @@ errorMessages.forEach(function(errorMessage) {
 
 ```
 
+## .getErrorMessagesAsMap()
+> returns an `Object` with `HTML Element` properties containing the `String` error messages (key / value pairs).
+
+### _.getErrorMessagesAsMap($selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: $selector <br>
+Type: jQuery `Object` <br>
+Description: A jQuery object containing form elements
+
+### _.getErrorMessagesAsMap(element)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: element <br>
+Type: HTML `Element` <br>
+Description: An object of the DOM.
+
+### _.getErrorMessagesAsMap(elementArray)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: element <br>
+Type: HTML Element `Array` <br>
+Description: An object array / [].
+
+### _.getErrorMessagesAsMap(selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+
+Parameter: element <br>
+Type: CSS `Selector` <br>
+Description: A CSS element selector
+
+This method is used to retrieve a map like object of error messages. The properties/keys of the object are the HTML form input elements itself and the values are the error messagesbased on the inputs rule css classes. When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using:
+```javascript
+document.querySelectorAll('input, textarea, select');;
+```
+Otherwise it will use whatever object selector was passed into it.
+
+> e.g. `$(#cool-form .numeric-input)` / `document.querySelector('input')` / `.class-name`.
+
+If you pass in a container selector instead, ritsu.js will search for any inputs/textareas/selects within that container.
+
+> e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
+
+#### Example:
+```javascript
+
+var alphaInput = document.querySelector('#alpha-input');
+var numericInput = document.querySelector('#numeric-input');
+
+var inputErrorMessageMap = ritsu.getErrorMessages([alphaInput, numericInput]);
+
+alphaInput.parentNode.querySelector('span').innerHTML(inputErrorMessageMap[alphaInput]);
+
+numericInput.parentNode.querySelector('span').innerHTML(inputErrorMessageMap[alphaInput]);
+
+```
+
 # rules API
 The rules API gives you access and control to the rules storage that is used in validation. Simply access this API by calling `ritsu.rules` in your JavaScript code.
 
