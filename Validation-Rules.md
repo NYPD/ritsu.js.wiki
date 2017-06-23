@@ -2,21 +2,30 @@
 
 There are various default validation rules set up in ritsu.js. All validation is done by testing the element's value against a particular validation rule.
 
-#### How To
-To specify a validation rule to be run against a particular element, two HTML classes must be added: `rule-type` and `rule-name`. e.g:
+#### Adding a Rule
 
-```html
-<input class="numeric numeric-whole" type="text"/>
-```
+There are two ways of adding a rule to a particular form input.
 
-`numeric` is the rule type and `numeric-whole` is the rule name.
+1. Adding two HTML classes to the input: `rule-type` and `rule-name`. e.g:
 
-#### Global Rules
-At the moment there are 3 global rule attributes/classes that all validation rules takes into consideration:
+  ```html
+  <input class="numeric numeric-whole" type="text"/>
+  ```
+
+  `numeric` is the rule type and `numeric-whole` is the rule name.
+
+2. Adding a `pattern=""` attribute to the input. e.g:
+  ```html
+  <input class="numeric numeric-whole" type="text" pattern="abc" required />
+  ```
+
+  Adding a pattern attribute requires no `rule-type` or `rule-name` to be added. When ristu.js runs validation on a input with a pattern attribute, the input will **only** be validated against that pattern regex. See [this MDN doc](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-pattern) for more information.
+
+#### Global Rule Attributes
+At the moment there are 2 global rule attributes/classes that all validation rules takes into consideration:
 
 - When **NO** `required` HTML attribute is defined on a element, validation will still occur **if and only if** it has no value or an `""` (empty string).
   - This means by default all input or select elements are optional unless otherwise specified by the `required` attribute
-- When a `pattern` HTML attribute is applied to the input element, validation of that input will run **only** against that pattern regex. See [this MDN doc](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-pattern) for more information.
 - When a `data-error-message` HTML attribute is added to the input, the error message specified in that attibute will overwrite whatever was specified in the particular rule (if any) that validated it.
 
 Examples of the global attribute/classes:
@@ -27,23 +36,19 @@ Examples of the global attribute/classes:
 <!-- Invalid input since there is a value even if it is not required -->
 <input class="numeric numeric-whole" type="text" value="coolValue" />
 
-<!-- When validated, for this element to pass validation the value has to match "abc".
-The normal numeric-whole rule does not get run -->
-<input class="numeric numeric-whole" type="text" pattern="abc" required />
-
 <!-- If this numeric-whole input failed validation, the error message "Ya dun goofed"
  gets displayed rather than the default for that rule -->
 <input class="numeric numeric-whole" type="text" data-error-message="Ya dun goofed" required/>
 ```
 
 #### Input Support
-ritsu.js supports almost any input type availible including any new fancy HTML 5 inputs. If as long as the input contains a `value` atrribute, ritsu will be able to validate it with any rules specified.
+ritsu.js supports almost any input type availible including any new fancy HTML 5 inputs. If an input contains a `value` atrribute, ritsu should be able to validate it with any rules specified.
 
 The only input with a `value` attribute that does not get validated is the `type="hidden"` input. Hidden input are not controlled directly by the user which in result there is no need to validate in the front-end.
 
 The `type="file"` input does get validated, but no validation class/rule gets run on it. ritsu.js only checks to see that if the input is required it should contain either a `data-simple-file-hash` or an actual file attached to it. See [.storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeinitialformvalues) for more information regarding the `data-simple-file-hash` attribute.
 
-#### Other
+#### Other Deets
 
 If an element does not contain any validation rule classes, it will still be validated when calling the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method under a few conditions:
 
