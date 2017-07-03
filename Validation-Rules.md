@@ -16,10 +16,10 @@ There are two ways of adding a rule to a particular form input.
 
 2. Adding a `pattern=""` attribute to the input. e.g:
   ```html
-  <input class="numeric numeric-whole" type="text" pattern="abc" required />
+  <input type="text" pattern="abc" required />
   ```
 
-  Adding a pattern attribute requires no `rule-type` or `rule-name` to be added. When ristu.js runs validation on a input with a pattern attribute, the input will **only** be validated against that pattern regex. See [this MDN doc](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-pattern) for more information.
+  Adding a pattern attribute requires no `rule-type` or `rule-name` to be added. When ristu.js runs validation on a input with a pattern attribute, the input will **only** be validated against that pattern regex. Ritsu.js will first attempt to use the pattern regex with the /u unicode flag. If the browser does not support this, ritsu will fallback to a no flag regex. See [this MDN doc](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-pattern) for more information on the pattern attribute or [this MDN doc](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) for information on the RegExp object ritsu uses internally. 
 
 #### Global Rule Attributes
 At the moment there are 2 global rule attributes/classes that all validation rules takes into consideration:
