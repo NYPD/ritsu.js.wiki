@@ -299,7 +299,7 @@ If you pass in a container selector instead, ritsu.js will search for any inputs
 
 It will then loop through all the elements checking to see if they pass the appropriate validation using the validation classes descibed in the [Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) page. If an element does not pass validation ritsu.js will mark that element as invalid internally.
 
-If a messageCallback function was passed in, ritsu.js will then take the current element it is processing and pass it to that function along with its error message **if** that element it ivalid. If it is valid, `null` will be passed in for the errorMessage. For more information see the [configartion article.](https://github.com/NYPD/ritsu.js/wiki/Configuration#messageCallback-added-in-v120)
+If a messageCallback function was passed in, ritsu.js will then take the current element it is processing and pass it to that function along with its error message **if** that element it ivalid. If it is valid, `null` will be passed in for the errorMessage. For more information see the [configuration article.](https://github.com/NYPD/ritsu.js/wiki/Configuration#messageCallback-added-in-v120)
 
 If no messageCallback was provided, ritsu.js will then call [markInvalidFields()](#markinvalidfields)  and/or [showErrorMessages()](#showerrormessages) depending on whether or not the `autoMarkInvalidFields` and `autoShowErrorMessages` from the [initialize()](#initialize) method are set to true or not.
 
@@ -492,7 +492,7 @@ If you pass in a container selector instead, ritsu.js will search for any inputs
 
 > e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
 
-If a messageCallback function was passed in, ritsu.js will then take the current element it is processing and pass it to that function along with its error message **if** that element it ivalid. If it is valid, `null` will be passed in for the errorMessage. For more information see the [configartion article.](https://github.com/NYPD/ritsu.js/wiki/Configuration#messageCallback-added-in-v120)
+If a messageCallback function was passed in, ritsu.js will then take the current element it is processing and pass it to that function along with its error message **if** that element it ivalid. If it is valid, `null` will be passed in for the errorMessage. For more information see the [configuration article.](https://github.com/NYPD/ritsu.js/wiki/Configuration#messageCallback-added-in-v120)
 
 If no messageCallback was provided, it will loop through all the elements appending or removing an error message to each element depending on the results of the [.validate()](#validate) method.
 
