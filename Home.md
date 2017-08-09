@@ -4,7 +4,7 @@ A dumb and simple little HTML form validator with a few utilities.
 
 
 ## Compatibility table
-Below is rough estimate on what browser versions ritsu can support as of now. ("Rough" because I'm not sure which browsers support which type of javascript functionality in ritsu.js)
+Below is rough estimate on what browser versions ritsu can support as of now. ("Rough" because I'm not exactly 100% sure which browsers support which type of javascript functionality in ritsu.js)
 
 
 | Chrome | Edge          | FireFox| Internet Explorer | Opera | Safari |
