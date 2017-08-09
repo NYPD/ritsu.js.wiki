@@ -392,7 +392,7 @@ ritsu.initialize( {
 var $userForm = $('#user-form');
 var validForm = ritsu.validate($userForm); // this is false
 
-if(!invalidForm) ritsu.markInvalidFields($userForm);
+if(!validForm) ritsu.markInvalidFields($userForm);
 
 ```
 HTML after validation:
@@ -422,7 +422,7 @@ ritsu.initialize( {
 var $userForm = $('#user-form');
 var validForm = ritsu.validate($userForm); // this is false
 
-if(!invalidForm) ritsu.markInvalidFields($userForm);
+if(!validForm) ritsu.markInvalidFields($userForm);
 
 ```
 HTML after validation:
@@ -511,7 +511,7 @@ Keep in mind that if you are using Bootstrap 3 in your project, to turn on the `
 var $userForm = $('#user-form');
 var validForm = ritsu.validate($userForm); // this is false
 
-if(!invalidForm) ritsu.showErrorMessages($userForm);
+if(!validForm) ritsu.showErrorMessages($userForm);
 
 ```
 HTML after validation:
@@ -541,7 +541,7 @@ ritsu.initialize( {
 var $userForm = $('#user-form');
 var validForm = ritsu.validate($userForm); // this is false
 
-if(!invalidForm) ritsu.showErrorMessages($userForm);
+if(!validForm) ritsu.showErrorMessages($userForm);
 
 ```
 HTML after validation:
