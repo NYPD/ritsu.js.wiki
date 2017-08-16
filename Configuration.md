@@ -63,7 +63,7 @@ When initializing ritsu.js you have the option of adding additional validation r
 - parameter types: `(HTML Element, String)`
 - default: `null`
 
-This is a function that is used when `ritsu.validate()` or `ritsu.showErrorMessages()` execute. When those methods execute a check will be made if a custom messageCallback was provided and if so it will loop through all the elements assocaited with those calls and call the messageCallback function with each element and its associated error messege. If there is **no error** for the particular element, `null` will be returned for the errorMessage.
+This is a function that is used when `ritsu.validate()` or `ritsu.showErrorMessages()` execute. When those methods execute a check will be made if a custom messageCallback was provided and if so, it will loop through all the elements associated with those calls and call the messageCallback function with each element and its associated error messege. If there is **no error** for the particular element, `null` will be returned for the errorMessage.
 
 
 ## Example Configurations

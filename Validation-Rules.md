@@ -19,7 +19,7 @@ There are two ways of adding a rule to a particular form input.
   <input type="text" pattern="abc" required />
   ```
 
-  Adding a pattern attribute requires no `rule-type` or `rule-name` to be added. When ristu.js runs validation on a input with a pattern attribute, the input will **only** be validated against that pattern regex. Ritsu.js will first attempt to use the pattern regex with the /u unicode flag. If the browser does not support this, ritsu will fallback to a no flag regex. See [this MDN doc](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-pattern) for more information on the pattern attribute or [this MDN doc](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) for information on the RegExp object ritsu uses internally. 
+  Adding a pattern attribute requires no `rule-type` or `rule-name` to be added. When ristu.js runs validation on a input with a pattern attribute, the input will **only** be validated against that pattern regex. Ritsu.js will first attempt to use the pattern regex with the /u unicode flag. If the browser does not support this, ritsu will fallback to a no flag regex. See [this MDN doc](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-pattern) for more information on the pattern attribute or [this MDN doc](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) for information on the RegExp object ritsu uses internally.
 
 #### Global Rule Attributes
 At the moment there are 2 global rule attributes/classes that all validation rules takes into consideration:
@@ -42,7 +42,7 @@ Examples of the global attribute/classes:
 ```
 
 #### Input Support
-ritsu.js supports almost any input type availible including any new fancy HTML 5 inputs. If an input contains a `value` atrribute, ritsu should be able to validate it with any rules specified.
+ritsu.js supports almost any input type available including any new fancy HTML 5 inputs. If an input contains a `value` attribute, ritsu should be able to validate it with any rules specified.
 
 The only input with a `value` attribute that does not get validated is the `type="hidden"` input. Hidden input are not controlled directly by the user which in result there is no need to validate in the front-end.
 
@@ -52,7 +52,7 @@ The `type="file"` input does get validated, but no validation class/rule gets ru
 
 If an element does not contain any validation rule classes, it will still be validated when calling the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method under a few conditions:
 
-- **First:** If an element has no rule-type and rule-class and has a `required` attribute, it will still be validated to make sure the value if not empty.
+- **First:** If an element has no rule-type or rule-class and has a `required` attribute, it will still be validated to make sure the value if not empty.
 
 - **Second:** If the element is of type `<select>` and has a `required` attribute, no validation classes are needed in the class attribute. The element will only be validated to make sure what the user selected is not `""` (empty string).
 
@@ -105,7 +105,7 @@ Any case insensitive Roman character with periods, dashes, and spaces (If allowe
 /(^\d{5}([\s-]?\d{4})?$)|(^[ABCEGHJKLMNPRSTVXY]{1}\d{1}[A-Z]{1} ?\d{1}[A-Z]{1}\d{1}$)/.test(value);
 ```
 **Description:**  
-Matches all Canadian or American postal codes with different formats. For USA it is: any 5 digits followed optionally by an optional space or dash or empty string and any 4 digits after the optional space or dash. For Canada it is: certain capital letters (only one), any digit (only one), any capital letter (only one), optional space, any digit (only one), any capitol letter (only one), and and digit (only one).  
+Matches all Canadian or American postal codes with different formats. For USA: any 5 digits followed optionally by an optional space or dash or empty string and any 4 digits after the optional space or dash. For Canada: certain capital letters (only one), any digit (only one), any capital letter (only one), optional space, any digit (only one), any capitol letter (only one), and and digit (only one).  
 **Valid Values:**
 
 - 19608
@@ -161,7 +161,7 @@ It does not check tld nor special character validity.
 
 ## Numeric Validation
 
-For all numeric elements, optionally specifying a `min` and `max` HTML attributes will add additional validation to that element. ritsu.js will first run the appropriate validation rule against the element's value and if passes then ritsu.js will then check if the elements numerical value is valid with the given `min` and/or `max` HTML attributes.
+For all numeric elements, optionally specifying a `min` and `max` HTML attributes will add additional validation to that element. ritsu.js will first run the appropriate validation rule against the element's value and if it passes, then ritsu.js will then check if the elements numerical value is valid with the given `min` and/or `max` HTML attributes.
 
 **Note:** At the moment ritsu.js does not handle different international numeric conventions for numbers e.g. `1,253,555.00` vs `1.253.555,00`. It only takes into account US-English style formats (comma separator for thousands and period separator for decimals.) This is something to be considered in a future version.
 

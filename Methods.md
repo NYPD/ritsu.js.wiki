@@ -65,11 +65,11 @@ If you pass in a container selector instead, ritsu.js will search for any inputs
 
 > e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
 
-It will then loop through all the elements to store all the current values of the particular element. If the element is of `type="radio"` or `type="checkbox"`, ritsu.js will store the current state of it (if it currently selected/checked). If the input is of `type="file"` it insteads stores a simple file hash of `file name + file size`.
+It will then loop through all the elements to store all the current values of the particular element. If the element is of `type="radio"` or `type="checkbox"`, ritsu.js will store the current state of it (if it's currently selected/checked). If the input is of `type="file"` it insteads stores a simple file hash of `file name + file size`.
 
 For example: `"cool-beans.png1523"`
 
-So the above example is a file name of "cool-beans.png" and with a size of 1523 bytes. If there is no file attached to the file input the file will simply be `undefined`. To make sure this initial value for a file input matches at later time, make sure you set up the `data-simple-file-hash` attribute as described in the [.isFormDirty()](#isformdirty) method. It is possible for two completely different files two have the same simple file hash though unlikely. This solution was chosen to not have to mess around with the actual bits and bytes of the file.
+So the above example is a file name of "cool-beans.png" and with a size of 1523 bytes. If there is no file attached to the file input the file will simply be `undefined`. To make sure this initial value for a file input matches at later time, make sure you set up the `data-simple-file-hash` attribute as described in the [.isFormDirty()](#isformdirty) method. Though unlikely, it is possible for two completely different files to have the same simple file hash. This solution was chosen to not have to mess around with the actual bits and bytes of the file.
 
 These values are then stored on the element itself in a [data] attribute `data-initial-value=""`. One can access this value anytime by doing:
 
@@ -77,7 +77,7 @@ These values are then stored on the element itself in a [data] attribute `data-i
    element.getAttribute('data-initial-value');
 ```
 
-In fact, this is how ritsu interacts with this value in the [isformdirty()](#isformdirty), [getInitialFormValue()](#getinitialformvalue), and [resetIntialFormValues()](#resetintialformvalues) methods.
+In fact, this is how ritsu interacts with this value in the [isformdirty()](#isformdirty), [getInitialFormValue()](#getinitialformvalue), and [resetinitialFormValues()](#resetinitialformvalues) methods.
 
 ### Example:
 ```html
@@ -116,36 +116,36 @@ Description: A CSS element selector
 
 ---
 
-ritsu.js will return the intial value of the particular element passed in as the arguement as a `String`. If the element is a `type="radio"` or `type="checkbox"`, the words "true" or "false" will be returned depending if the elements where checked/selected. If the element is a `type="file"` the simple file hash will be returned. More information on the file hash can be found in the [.storeInitialFormValues()](#storeinitialformvalues) description.
+ritsu.js will return the initial value of the particular element passed in as the argument as a `String`. If the element is a `type="radio"` or `type="checkbox"`, the words "true" or "false" will be returned depending if the elements were checked/selected. If the element is a `type="file"` the simple file hash will be returned. More information on the file hash can be found in the [.storeInitialFormValues()](#storeinitialformvalues) description.
 
-> This method works like other ritsu methods in what arguements it accepts, however, the three listed above are highly reccomended. For example, one can call this method without passing any arguement. In which case ritsu will find all the form inputs on the DOM and then return the **first** initial value for the array of form inputs it found which is or is not (prob not) the element you wanted to get the initial value for. Please just specify a particlar single element.
+> This method works like other ritsu methods in what arguments it accepts, however, the three listed above are highly recommended. For example, one can call this method without passing any argument. In which case ritsu will find all the form inputs on the DOM and then return the **first** initial value for the array of form inputs it found which is or is not (prob not) the element you wanted to get the initial value for. Please just specify a particular single element.
 
-## .resetIntialFormValues()
+## .resetinitialFormValues()
 > returns the `ritsu` object itself
 
-### _.resetIntialFormValues()_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+### _.resetInitialFormValues()_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
 
 This signature does not accept any arguments.
 
-### _.resetIntialFormValues($selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+### _.resetInitialFormValues($selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
 
 Parameter: $selector <br>
 Type: jQuery `Object` <br>
 Description: A jQuery object containing form elements
 
-### _.resetIntialFormValues(element)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+### _.resetInitialFormValues(element)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
 
 Parameter: element <br>
 Type: HTML `Element` <br>
 Description: An object of the DOM
 
-### _.resetIntialFormValues(elementArray)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+### _.resetInitialFormValues(elementArray)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
 
 Parameter: element <br>
 Type: HTML Element `Array` <br>
 Description: An object array / []
 
-### _.resetIntialFormValues(selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+### _.resetInitialFormValues(selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
 
 Parameter: element <br>
 Type: CSS `Selector` <br>
@@ -165,7 +165,7 @@ If you pass in a container selector instead, ritsu.js will search for any inputs
 
 > e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
 
-It will then loop through all the elements reverting the elements value to its intial value based on when [.storeInitialFormValues](#storeinitialformvalues) was called. If the element is a `type="radio"` or `type="checkbox"`, the checked/selected state will be reverted back. If the element is a `type="file"` it will be **completely reset** and all file data removed regardless of what the intial value / file hash was. This is in part due to security reasons of modying files in the javascript.
+It will then loop through all the elements reverting the element's value to its initial value based on when [.storeInitialFormValues](#storeinitialformvalues) was called. If the element is a `type="radio"` or `type="checkbox"`, the checked/selected state will be reverted back. If the element is a `type="file"` it will be **completely reset** and all file data removed regardless of what the initial value / file hash was. This is in part due to security reasons of modying files in the javascript.
 
 ## .isFormDirty()
 > returns a javascript `boolean`
@@ -281,7 +281,7 @@ Description: Whichever object the validate method takes in above besides undefin
 
 Parameter: messageCallback <br>
 Type: `function` <br>
-Description: An optional javascript function with the method signature of `(element, errorMessage)`. The first function paramater being an HTML element and the second being a `String`
+Description: An optional javascript function with the method signature of `(element, errorMessage)`. The first function parameter being an HTML element and the second being a `String`
 
 ---
 
@@ -297,13 +297,13 @@ If you pass in a container selector instead, ritsu.js will search for any inputs
 
 > e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
 
-It will then loop through all the elements checking to see if they pass the appropriate validation using the validation classes descibed in the [Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) page. If an element does not pass validation ritsu.js will mark that element as invalid internally.
+It will then loop through all the elements checking to see if they pass the appropriate validation using the validation classes described in the [Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) page. If an element does not pass validation ritsu.js will mark that element as invalid internally.
 
-If a messageCallback function was passed in, ritsu.js will then take the current element it is processing and pass it to that function along with its error message **if** that element it ivalid. If it is valid, `null` will be passed in for the errorMessage. For more information see the [configuration article.](https://github.com/NYPD/ritsu.js/wiki/Configuration#messageCallback-added-in-v120)
+If a messageCallback function was passed in, ritsu.js will then take the current element it is processing and pass it to that function along with its error message **if** that element is invalid. If it is valid, `null` will be passed in for the errorMessage. For more information see the [configuration article.](https://github.com/NYPD/ritsu.js/wiki/Configuration#messageCallback-added-in-v120)
 
 If no messageCallback was provided, ritsu.js will then call [markInvalidFields()](#markinvalidfields)  and/or [showErrorMessages()](#showerrormessages) depending on whether or not the `autoMarkInvalidFields` and `autoShowErrorMessages` from the [initialize()](#initialize) method are set to true or not.
 
-A boolean is returned at the very end indicating if whether the **all** the elements were valid or not.
+A boolean is returned at the very end indicating whether **all** the elements were valid or invalid.
 
 **Note:** At the moment only `input[type="text"]`, `select`, and `textarea` gets validated. New input types in HTML5 are not currently supported and checkboxes/radios are only validated to make sure they are selected/checked or not.
 
@@ -476,7 +476,7 @@ Description: Whichever object the validate method takes in above besides undefin
 
 Parameter: messageCallback <br>
 Type: `function` <br>
-Description: An optional javascript function with the method signature of `(element, errorMessage)`. The first function paramater being an HTML element and the second being a `String`
+Description: An optional javascript function with the method signature of `(element, errorMessage)`. The first function parameter being an HTML element and the second being a `String`
 
 ---
 
@@ -586,7 +586,7 @@ Description: A CSS element selector
 
 This method is used to retrieve the error message of a particular form input based on its rule css classes. If no parameters are passed in an exception will be thrown.
 
-Keep in mind this is the singular error message retrieval meaning that if the parameter you passed in results in multiple form inputs found, ritsu.js will blissfully ignore all but the first input it finds.
+Keep in mind this is the singular error message retrieval, meaning that if the parameter you passed in results in multiple form inputs found, ritsu.js will blissfully ignore all but the first input it finds.
 
 #### Example:
 ```javascript
@@ -623,7 +623,7 @@ Parameter: element <br>
 Type: CSS `Selector` <br>
 Description: A CSS element selector
 
-This method is used to retrieve an array of error messages for a set of form inputs input based on its rule css classes. When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using:
+This method is used to retrieve an array of error messages for a set of form inputs based on its rule css classes. When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using:
 ```javascript
 document.querySelectorAll('input, textarea, select');;
 ```
@@ -705,7 +705,7 @@ The rules API gives you access and control to the rules storage that is used in 
 ## .addValidationRule()
 > void method.
 
-### _.addValidationRule(ruleType, ruleClass, validationFunction [, errorMessage])_ [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
+### _.addValidationRule(ruleType, ruleClass, validationFunction, [errorMessage])_ [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
 
 Parameter: ruleType <br>
 Type: `String` with a value of `"alpha"` or `"numeric"`<br>
@@ -723,7 +723,7 @@ Parameter: errorMessage <br>
 Type: `String` <br>
 Description: A string error message to display if an element fails this rule
 
-### _.addValidationRule(ruleType, ruleClass, validationFunction [, errorMessageFunction])_ [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
+### _.addValidationRule(ruleType, ruleClass, validationFunction, [errorMessageFunction])_ [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
 
 Parameter: ruleType <br>
 Type: `String` with a value of `"alpha"` or `"numeric"`<br>

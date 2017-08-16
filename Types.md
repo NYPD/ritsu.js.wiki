@@ -27,4 +27,4 @@ Quick Examples:
 ```
 Internally, the `errorMessage` attribute is **always** going to be a function with a return type of `string`. However for convenience, if ritsu.js detects this is a `string`, it will create a basic no logic function for you that returns that exact string. Also for convenience, if no `errorMessage` attribute is defined, ritsu.js will simply assign it a default function that return "Invalid value".
 
-**Note:** If you are trying to add a new rule but the `ruleClass` identifier already  exists in ritsu.js, ritsu.js will simply overwrite that rule with whatever you you passed in.
+**Note:** If you are trying to add a new rule but the `ruleClass` identifier already  exists in ritsu.js, ritsu.js will simply overwrite that rule with whatever you passed in.
