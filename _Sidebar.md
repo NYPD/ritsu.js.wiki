@@ -7,7 +7,7 @@
 - [initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize)
 - [storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeinitialformvalues)
 - [getInitialFormValue()](https://github.com/NYPD/ritsu.js/wiki/Methods#getinitialformvalue)
-- [resetIntialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#resetintialformvalues)
+- [resetIntialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#resetinitialformvalues)
 - [isFormDirty()](https://github.com/NYPD/ritsu.js/wiki/Methods#isformdirty)
 - [validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate)
 - [markInvalidFields()](https://github.com/NYPD/ritsu.js/wiki/Methods#markinvalidfields)
