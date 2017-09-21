@@ -120,8 +120,12 @@ ritsu.js will return the initial value of the particular element passed in as th
 
 > This method works like other ritsu methods in what arguments it accepts, however, the three listed above are highly recommended. For example, one can call this method without passing any argument. In which case ritsu will find all the form inputs on the DOM and then return the **first** initial value for the array of form inputs it found which is or is not (prob not) the element you wanted to get the initial value for. Please just specify a particular single element.
 
-## .resetinitialFormValues()
+## .resetInitialFormValues()
+
 > returns the `ritsu` object itself
+
+##### *Note:*
+> Since v1.2.0 this method was actually called `resetIntialFormValues` (it was spelled wrong). v1.2.3 corrected this spelling but still kept the old spelling for backwards compatibility. `resetIntialFormValues` is effectively deprecated and should not be used.
 
 ### _.resetInitialFormValues()_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
 
