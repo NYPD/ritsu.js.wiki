@@ -118,7 +118,9 @@ ritsu.storeInitialFormValues($userFormInputs);
 
 ritsu.js will return the initial value of the particular element passed in as the argument as a `String`. If the element is a `type="radio"` or `type="checkbox"`, the words "true" or "false" will be returned depending if the elements were checked/selected. If the element is a `type="file"` the simple file hash will be returned. More information on the file hash can be found in the [.storeInitialFormValues()](#storeinitialformvalues) description.
 
-> This method works like other ritsu methods in what arguments it accepts, however, the three listed above are highly recommended. For example, one can call this method without passing any argument. In which case ritsu will find all the form inputs on the DOM and then return the **first** initial value for the array of form inputs it found which is or is not (prob not) the element you wanted to get the initial value for. Please just specify a particular single element.
+**Selector Note**:
+> This method works like other ritsu methods in how the selector or elements passed in are treated, however, passing in a selector/element that results in a single element is optimal. For example, if one calls this method without passing any arguments it will result in ritsu finding all the form inputs on the DOM and then returning the **first** element's initial value for the array of form inputs it found. This is most likely not  the element you wanted to get the initial value for. <br><br>
+Please just make sure to specify a particular single element or make sure the selector/array you are passing only contains one element.
 
 ## .resetInitialFormValues()
 
