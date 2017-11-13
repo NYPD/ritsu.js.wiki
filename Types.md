@@ -15,8 +15,9 @@ A ValidationRule object is a specific ritsu.js object that is used to validate a
     - a function taking in the `element` to be validated as a parameter. It then returns a boolean stating if the element is valid (`true`) or invalid (`false`).
   - errorMessage
     - optional
-    - type: `function` with a return type of `String` **or** `String`
-    - a function taking in the `element` that failed validation as a parameter. It then returns a custom string error message to display. If `errorMessage` is not provided, ritsu.js will default this to a function that returns "Invalid value".
+    - Type A: `function` (HTML Element element)
+    - Type B: `String`
+    - When a function is used, the function is passed in the `element` that failed validation as a parameter. It then should return a custom string error message to display for that particular element. If a String is passed in directly instead, that string is used as the error message itself for every element that failed. If `errorMessage` is not provided, ritsu.js will default this to a function that returns "Invalid value".
 
 Quick Examples:
 ``` javascript
