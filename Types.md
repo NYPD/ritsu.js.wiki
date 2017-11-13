@@ -3,6 +3,7 @@
 A ValidationRule object is a specific ritsu.js object that is used to validate a particular input element's value. It contains these fields:
 
   - ruleType
+    - required
     - type: `String` either `"alpha"` or `"numeric"`
     - Only needed when adding new rules to determine validation behavior. At the moment the only difference is that `"numeric"` rules will automatically validate against the `min` and `max` attribute provided on a input element.
   - ruleClass
