@@ -3,6 +3,7 @@
 A ValidationRule object is a specific ritsu.js object that is used to validate a particular input element's value. It contains these fields:
 
   - ruleType
+    - required
     - type: `String` either `"alpha"` or `"numeric"`
     - Only needed when adding new rules to determine validation behavior. At the moment the only difference is that `"numeric"` rules will automatically validate against the `min` and `max` attribute provided on a input element.
   - ruleClass
@@ -11,12 +12,13 @@ A ValidationRule object is a specific ritsu.js object that is used to validate a
     - The name identifier the rule. This identifier is what input elements should use in their `class=""` attribute to specify to run this particular rule.
   - validationFunction
     - required
-    - type: `function` with a return type of `Boolean`
-    - a function taking in the `element` to be validated as a parameter. It then returns a boolean stating if the element is valid (`true`) or invalid (`false`).
+    - type: Function (HTML Element element)
+    - a function taking in the `element` to be validated as a parameter. It then returns a `Boolean` stating if the element is valid (`true`) or invalid (`false`).
   - errorMessage
     - optional
-    - type: `function` with a return type of `String` **or** `String`
-    - a function taking in the `element` that failed validation as a parameter. It then returns a custom string error message to display. If `errorMessage` is not provided, ritsu.js will default this to a function that returns "Invalid value".
+    - Type A: Function (HTML Element element)
+    - Type B: `String`
+    - When a function is used, the function is passed in the `element` that failed validation as a parameter. It then should return a custom string error message to display for that particular element. If a String is passed in directly instead, that string is used as the error message itself for every element that failed. If `errorMessage` is not provided, ritsu.js will default this to a function that returns "Invalid value".
 
 Quick Examples:
 ``` javascript
