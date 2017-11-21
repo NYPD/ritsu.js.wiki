@@ -169,7 +169,7 @@ If you pass in a container selector instead, ritsu.js will search for any inputs
 
 > e.g. `$('form')` / `document.querySelector('form')` / `#cool-form`
 
-It will then loop through all the elements reverting the element's value to its initial value based on when [.storeInitialFormValues](#storeinitialformvalues) was called. If the element is a `type="radio"` or `type="checkbox"`, the checked/selected state will be reverted back. If the element is a `type="file"` it will be **completely reset** and all file data removed regardless of what the initial value / file hash was. This is in part due to security reasons of modying files in the javascript.
+It will then loop through all the elements reverting the element's value to its initial value based on when [.storeInitialFormValues](#storeinitialformvalues) was called. If the element is a `type="radio"` or `type="checkbox"`, the checked/selected state will be reverted back. If the element is a `type="file"` it will be **completely reset** and all file data removed regardless of what the initial value / file hash was. This is in part due to security reasons of modifying files in the JavaScript.
 
 ## .isFormDirty()
 > returns a javascript `boolean`
