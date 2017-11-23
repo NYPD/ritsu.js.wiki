@@ -19,7 +19,6 @@ ritsu.initialize({
   autoShowErrorMessages: true
 });
 ```
-
 ## .storeInitialFormValues()
 > returns the `ritsu` object itself
 
@@ -27,29 +26,11 @@ ritsu.initialize({
 
 This signature does not accept any arguments.
 
-### _.storeInitialFormValues($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+### _.storeInitialFormValues(ritsuSelector)_ [<sub><sup>added / modified in v0.1.0 - v1.3.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases)
 
-**Parameter** : $selector <br>
-**Type** : jQuery `Object` <br>
-**Description** : A jQuery object containing form elements
-
-### _.storeInitialFormValues(element)_ [<sub><sup>added in v1.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.1.0)
-
-**Parameter** : element <br>
-**Type** : HTML `Element` <br>
-**Description** : An object of the DOM
-
-### _.storeInitialFormValues(elementArray)_ [<sub><sup>added in v1.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.1.0)
-
-**Parameter** : elementArray <br>
-**Type** : HTML Element `Array` <br>
-**Description** : An object array / []
-
-### _.storeInitialFormValues(cssSelector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : cssSelector <br>
-**Type** : CSS `Selector` <br>
-**Description** : A CSS element selector
+**Parameter** : ritsuSelector <br>
+**Type** : A [RitsuSelector](https://github.com/NYPD/ritsu.js/wiki/Types#ritsuselector) object <br>
+**Description** : A super parameter that allows for wide variety of selector types
 
 ---
 
@@ -96,24 +77,11 @@ ritsu.storeInitialFormValues($userFormInputs);
 ## .getInitialFormValue()
 > returns a javascript `String`
 
-### _.getInitialFormValue($selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+### _.getInitialFormValue(ritsuSelector)_ [<sub><sup>added / modified in v1.2.0 - v1.3.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases)
 
-**Parameter** : $selector <br>
-**Type** : jQuery `Object` <br>
-**Description** : A jQuery object containing form elements
-
-### _.getInitialFormValue(element)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : element <br>
-**Type** : HTML `Element` <br>
-**Description** : An object of the DOM
-
-### _.getInitialFormValue(cssSelector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : cssSelector <br>
-**Type** : [CSS Selector](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) <br>
-**Description** : A CSS element selector
-
+**Parameter** : ritsuSelector <br>
+**Type** : A [RitsuSelector](https://github.com/NYPD/ritsu.js/wiki/Types#ritsuselector) object <br>
+**Description** : A super parameter that allows for wide variety of selector types
 ---
 
 ritsu.js will return the initial value of the particular element passed in as the argument as a `String`. If the element is a `type="radio"` or `type="checkbox"`, the words "true" or "false" will be returned depending if the elements were checked/selected. If the element is a `type="file"` the simple file hash will be returned. More information on the file hash can be found in the [.storeInitialFormValues()](#storeinitialformvalues) description.
@@ -133,29 +101,11 @@ Please just make sure to specify a particular single element or make sure the se
 
 This signature does not accept any arguments.
 
-### _.resetInitialFormValues($selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+### _.resetInitialFormValues(ritsuSelector)_ [<sub><sup>added / modified in v1.2.0 - v1.3.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases)
 
-**Parameter** : $selector <br>
-**Type** : jQuery `Object` <br>
-**Description** : A jQuery object containing form elements
-
-### _.resetInitialFormValues(element)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : element <br>
-**Type** : HTML `Element` <br>
-**Description** : An object of the DOM
-
-### _.resetInitialFormValues(elementArray)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : elementArray <br>
-**Type** : HTML Element `Array` <br>
-**Description** : An object array / []
-
-### _.resetInitialFormValues(cssSelector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : cssSelector <br>
-**Type** : CSS `Selector` <br>
-**Description** : A CSS element selector
+**Parameter** : ritsuSelector <br>
+**Type** : A [RitsuSelector](https://github.com/NYPD/ritsu.js/wiki/Types#ritsuselector) object <br>
+**Description** : A super parameter that allows for wide variety of selector types
 
 ---
 
@@ -180,29 +130,11 @@ It will then loop through all the elements reverting the element's value to its 
 
 This signature does not accept any arguments.
 
-### _.isFormDirty($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+### _.isFormDirty(ritsuSelector)_ [<sub><sup>added / modified in v0.1.0 - v1.3.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases)
 
-**Parameter** : $selector <br>
-**Type** : jQuery `Object` <br>
-**Description** : A jQuery object containing form elements
-
-### _.isFormDirty(element)_ [<sub><sup>added in v1.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.1.0)
-
-**Parameter** : element <br>
-**Type** : HTML `Element` <br>
-**Description** : An object of the DOM.
-
-### _.isFormDirty(elementArray)_ [<sub><sup>added in v1.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.1.0)
-
-**Parameter** : elementArray <br>
-**Type** : HTML Element `Array` <br>
-**Description** : An object array/ [].
-
-### _.isFormDirty(cssSelector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : cssSelector <br>
-**Type** : CSS `Selector` <br>
-**Description** : A CSS element selector
+**Parameter** : ritsuSelector <br>
+**Type** : A [RitsuSelector](https://github.com/NYPD/ritsu.js/wiki/Types#ritsuselector) object <br>
+**Description** : A super parameter that allows for wide variety of selector types
 
 ---
 
@@ -255,35 +187,17 @@ var isFormDirtyNow = ritsu.isFormDirty($userFormInputs); //This is true
 
 This signature does not accept any arguments.
 
-### _.validate($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+### _.validate(ritsuSelector)_ [<sub><sup>added / modified in v0.1.0 - v1.3.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases)
 
-**Parameter** : $selector <br>
-**Type** : jQuery `Object` <br>
-**Description** : A jQuery object containing form elements
+**Parameter** : ritsuSelector <br>
+**Type** : A [RitsuSelector](https://github.com/NYPD/ritsu.js/wiki/Types#ritsuselector) object <br>
+**Description** : A super parameter that allows for wide variety of selector types
 
-### _.validate(element)_ [<sub><sup>added in v1.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.1.0)
+### _.validate(ritsuSelector, [messageCallback])_ [<sub><sup>added / modified in v1.2.0 - v1.3.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases)
 
-**Parameter** : element <br>
-**Type** : HTML `Element` <br>
-**Description** : An object of the DOM.
-
-### _.validate(elementArray)_ [<sub><sup>added in v1.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.1.0)
-
-**Parameter** : elementArray <br>
-**Type** : HTML Element `Array` <br>
-**Description** : An object array / [].
-
-### _.validate(cssSelector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : cssSelector <br>
-**Type** : CSS `Selector` <br>
-**Description** : A CSS element selector
-
-### _.validate(`allOfTheAbove`, [messageCallback])_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : allOfTheAbove <br>
-**Type** : Either a jQuery `Object`, HTML `Element`, HTML Element `Array`, or a CSS `Selector` <br>
-**Description** : Whichever object the validate method takes in above besides undefined
+**Parameter** : ritsuSelector <br>
+**Type** : A [RitsuSelector](https://github.com/NYPD/ritsu.js/wiki/Types#ritsuselector) object <br>
+**Description** : A super parameter that allows for wide variety of selector types
 
 **Parameter** : messageCallback <br>
 **Type** : Function (HTML Elementelement, String errorMessage) <br>
@@ -341,29 +255,11 @@ HTML after validation:
 
 This signature does not accept any arguments.
 
-### _.markInvalidFields($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+### _.markInvalidFields(ritsuSelector)_ [<sub><sup>added / modified in v0.1.0 - v1.3.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases)
 
-**Parameter** : $selector <br>
-**Type** : jQuery `Object` <br>
-**Description** : A jQuery object containing form elements
-
-### _.markInvalidFields(element)_ [<sub><sup>added in v1.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.1.0)
-
-**Parameter** : element <br>
-**Type** : HTML `Element` <br>
-**Description** : An object of the DOM.
-
-### _.markInvalidFields(elementArray)_ [<sub><sup>added in v1.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.1.0)
-
-**Parameter** : elementArray <br>
-**Type** : HTML Element `Array` <br>
-**Description** : An object array / [].
-
-### _.markInvalidFields(cssSelector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : cssSelector <br>
-**Type** : CSS `Selector` <br>
-**Description** : A CSS element selector
+**Parameter** : ritsuSelector <br>
+**Type** : A [RitsuSelector](https://github.com/NYPD/ritsu.js/wiki/Types#ritsuselector) object <br>
+**Description** : A super parameter that allows for wide variety of selector types
 
 ---
 
@@ -450,35 +346,17 @@ HTML after validation:
 
 This signature does not accept any arguments.
 
-### _.showErrorMessages($selector)_ [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+### _.showErrorMessages(ritsuSelector)_ [<sub><sup>added / modified in v0.1.0 - v1.3.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases)
 
-**Parameter** : $selector <br>
-**Type** : jQuery `Object` <br>
-**Description** : A jQuery object containing form elements
+**Parameter** : ritsuSelector <br>
+**Type** : A [RitsuSelector](https://github.com/NYPD/ritsu.js/wiki/Types#ritsuselector) object <br>
+**Description** : A super parameter that allows for wide variety of selector types
 
-### _.showErrorMessages(element)_ [<sub><sup>added in v1.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.1.0)
+### _.showErrorMessages(ritsuSelector, [messageCallback])_ [<sub><sup>added / modified in v0.1.0 - v1.3.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
 
-**Parameter** : element <br>
-**Type** : HTML `Element` <br>
-**Description** : An object of the DOM.
-
-### _.showErrorMessages(elementArray)_ [<sub><sup>added in v1.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.1.0)
-
-**Parameter** : elementArray <br>
-**Type** : HTML Element `Array` <br>
-**Description** : An object array / [].
-
-### _.showErrorMessages(cssSelector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : cssSelector <br>
-**Type** : CSS `Selector` <br>
-**Description** : A CSS element selector
-
-### _.showErrorMessages(`allOfTheAbove`, [messageCallback])_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : allOfTheAbove <br>
-**Type** : Either a jQuery `Object`, HTML `Element`, HTML Element `Array`, or a CSS `Selector` <br>
-**Description** : Whichever object the validate method takes in above besides undefined
+**Parameter** : ritsuSelector <br>
+**Type** : A [RitsuSelector](https://github.com/NYPD/ritsu.js/wiki/Types#ritsuselector) object <br>
+**Description** : A super parameter that allows for wide variety of selector types
 
 **Parameter** : messageCallback <br>
 **Type** : Function (HTML Element element, String errorMessage) <br>
@@ -566,29 +444,11 @@ HTML after validation:
 ## .getErrorMessage()
 > returns the `String` error message string for the particular element
 
-### _.getErrorMessage($selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+### _.getErrorMessage(ritsuSelector)_ [<sub><sup>added / modified in v1.2.0 - v1.3.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases)
 
-**Parameter** : $selector <br>
-**Type** : jQuery `Object` <br>
-**Description** : A jQuery object containing form elements
-
-### _.getErrorMessage(element)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : element <br>
-**Type** : HTML `Element` <br>
-**Description** : An object of the DOM.
-
-### _.getErrorMessage(elementArray)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : elementArray <br>
-**Type** : HTML Element `Array` <br>
-**Description** : An object array / [].
-
-### _.getErrorMessage(cssSelector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : element <br>
-**Type** : CSS `Selector` <br>
-**Description** : A CSS element selector
+**Parameter** : ritsuSelector <br>
+**Type** : A [RitsuSelector](https://github.com/NYPD/ritsu.js/wiki/Types#ritsuselector) object <br>
+**Description** : A super parameter that allows for wide variety of selector types
 
 This method is used to retrieve the error message of a particular form input based on its rule css classes. If no parameters are passed in an exception will be thrown.
 
@@ -605,29 +465,11 @@ console.log(errorMessage);
 ## .getErrorMessages()
 > returns an `Array` of `String` error messages for the particular element
 
-### _.getErrorMessages($selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+### _.getErrorMessages(ritsuSelector)_ [<sub><sup>added / modified in v1.2.0 - v1.3.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases)
 
-**Parameter** : $selector <br>
-**Type** : jQuery `Object` <br>
-**Description** : A jQuery object containing form elements
-
-### _.getErrorMessages(element)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : element <br>
-**Type** : HTML `Element` <br>
-**Description** : An object of the DOM.
-
-### _.getErrorMessages(elementArray)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : elementArray <br>
-**Type** : HTML Element `Array` <br>
-**Description** : An object array / [].
-
-### _.getErrorMessages(cssSelector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : cssSelector <br>
-**Type** : CSS `Selector` <br>
-**Description** : A CSS element selector
+**Parameter** : ritsuSelector <br>
+**Type** : A [RitsuSelector](https://github.com/NYPD/ritsu.js/wiki/Types#ritsuselector) object <br>
+**Description** : A super parameter that allows for wide variety of selector types
 
 This method is used to retrieve an array of error messages for a set of form inputs based on its rule css classes. When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using:
 ```javascript
@@ -649,35 +491,16 @@ var errorMessages = ritsu.getErrorMessages(form);
 errorMessages.forEach(function(errorMessage) {
     console.log(errorMessage);
 });
-
 ```
 
 ## .getErrorMessagesAsMap()
 > returns an `Object` with `HTML Element` properties containing the `String` error messages (key / value pairs).
 
-### _.getErrorMessagesAsMap($selector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+### _.getErrorMessagesAsMap(ritsuSelector)_ [<sub><sup>added / modified in v1.2.0 - v1.3.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases)
 
-**Parameter** : $selector <br>
-**Type** : jQuery `Object` <br>
-**Description** : A jQuery object containing form elements
-
-### _.getErrorMessagesAsMap(element)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : element <br>
-**Type** : HTML `Element` <br>
-**Description** : An object of the DOM.
-
-### _.getErrorMessagesAsMap(elementArray)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : elementArray <br>
-**Type** : HTML Element `Array` <br>
-**Description** : An object array / [].
-
-### _.getErrorMessagesAsMap(cssSelector)_ [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
-
-**Parameter** : cssSelector <br>
-**Type** : CSS `Selector` <br>
-**Description** : A CSS element selector
+**Parameter** : ritsuSelector <br>
+**Type** : A [RitsuSelector](https://github.com/NYPD/ritsu.js/wiki/Types#ritsuselector) object <br>
+**Description** : A super parameter that allows for wide variety of selector types
 
 This method is used to retrieve a map like object of error messages. The properties/keys of the object are the HTML form input elements itself and the values are the error messagesbased on the inputs rule css classes. When called without any arguments, ritsu.js by default selects all inputs, textareas, and selects in the current frame using:
 ```javascript
@@ -693,7 +516,6 @@ If you pass in a container selector instead, ritsu.js will search for any inputs
 
 #### Example:
 ```javascript
-
 var alphaInput = document.querySelector('#alpha-input');
 var numericInput = document.querySelector('#numeric-input');
 
@@ -702,7 +524,6 @@ var inputErrorMessageMap = ritsu.getErrorMessages([alphaInput, numericInput]);
 alphaInput.parentNode.querySelector('span').innerHTML(inputErrorMessageMap[alphaInput]);
 
 numericInput.parentNode.querySelector('span').innerHTML(inputErrorMessageMap[alphaInput]);
-
 ```
 
 # rules API
