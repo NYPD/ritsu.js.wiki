@@ -220,7 +220,9 @@ Taking an optional `decimalPlaces` integer (defaults to 2 if not provided), any 
 - 54,544.54231541
   - `data-decimal-max="8"`
 
-### Full Year
+### _Full Year_
+
+>Depreacated since v1.3.0. Use numeric whole instead with min/max attributes.
 
 **Rule Type:**  
 `numeric`  
