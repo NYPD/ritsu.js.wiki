@@ -614,7 +614,7 @@ ritsu.rules.addValidationRule("numeric", "numeric-whole", sillyValidationFunctio
  * Create a new rule object literal to validate all inputs with a class of "numeric-silly".
  * If it fails validation, the error message of "Too silly" will be displayed when applicable.
  */
-var newRule = {rule**Type** : "numeric", ruleClass: "numeric-silly", validationFunction: sillyValidationFunction, errorMessage: "Too silly"};
+var newRule = {ruleType : "numeric", ruleClass: "numeric-silly", validationFunction: sillyValidationFunction, errorMessage: "Too silly"};
 ritsu.rules.addValidationRule(newRule);
 
 ```
@@ -625,10 +625,10 @@ ritsu.rules.addValidationRule(newRule);
 var sillyValidationFunction = function(element) {return true};
 
 ritsu.rules.addValidationRule([
-  {rule**Type** : "numeric", ruleClass: "numeric-silly", validationFunction: sillyValidationFunction}, //add rule
-  {rule**Type** : "numeric", ruleClass: "numeric-silly2", validationFunction: sillyValidationFunction}, //add rule
+  {ruleType : "numeric", ruleClass: "numeric-silly", validationFunction: sillyValidationFunction}, //add rule
+  {ruleType : "numeric", ruleClass: "numeric-silly2", validationFunction: sillyValidationFunction}, //add rule
    //update rule since "numeric-whole" already exists
-  {rule**Type** : "numeric", ruleClass: "numeric-whole", validationFunction: sillyValidationFunction}
+  {ruleType : "numeric", ruleClass: "numeric-whole", validationFunction: sillyValidationFunction}
 ]);
 
 ```
