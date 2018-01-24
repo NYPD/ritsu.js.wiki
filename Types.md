@@ -93,7 +93,7 @@ ritsu.validate(inputHtmlCollecttion);
 
 > **Note:** Prior to v1.3.0 ritsu.js only accepted one container element in the jQuery Object, HTML Element Array, and CSS Selector. If multiple containers are passed, ritsu.js will take the first container it has and find all the form elements inside that container and ignore the other form elements in the other containers.
 
-> To make things more complicated, if you pass in container first then a HTML Element, ritsu.js will still just use that first container and ignore the HTML Element. If you pass in a HTML Element first **then** a container, ritsu will think the container is an actual form Element and attempt to validate it... These issues have been fixed/enhanced in the v1.3.0 update.
+> To make things more complicated, if you pass in a container first followed by a HTML Element, ritsu.js will still just use that first container and ignore the HTML Element. If you pass in a HTML Element first **followed** by a container, ritsu will think the container is an actual form Element and attempt to validate it... These issues have been fixed/enhanced in the v1.3.0 update.
 
 > Examples of these quirks are shown below:
 
