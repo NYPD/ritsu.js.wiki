@@ -82,6 +82,7 @@ ritsu.storeInitialFormValues($userFormInputs);
 **Parameter** : ritsuSelector <br>
 **Type** : A [RitsuSelector](https://github.com/NYPD/ritsu.js/wiki/Types#ritsuselector) object <br>
 **Description** : A super parameter that allows for wide variety of selector types
+
 ---
 
 ritsu.js will return the initial value of the particular element passed in as the argument as a `String`. If the element is a `type="radio"` or `type="checkbox"`, the words "true" or "false" will be returned depending if the elements were checked/selected. If the element is a `type="file"` the simple file hash will be returned. More information on the file hash can be found in the [.storeInitialFormValues()](#storeinitialformvalues) description.
