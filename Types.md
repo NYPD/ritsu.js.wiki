@@ -103,7 +103,7 @@ ritsu.validate($('div'));
 
 //ritsu will use the div and leave the span out hanging
 let div = document.querySelector('div');
-let span = document.querySelector('div');
+let span = document.querySelector('span');
 ritsu.validate([div, span]);
 
 //Whatever container document.querySelectorAll('div, span') puts in to the NodeList first is the one used
