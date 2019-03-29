@@ -14,7 +14,9 @@ ritsu.initialize({});
 ```
 
 ## Options
-### useBootstrap3Stlying [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+
+### useBootstrap3Stlying <sub><sup>Since: [v0.1.0](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)</sup></sub>
+
 - type: `Boolean`
 - default: `false`
 
@@ -22,7 +24,8 @@ Specify whether ritsu.js should add error classes and messages directly to the i
 
 For example, suppose a 'numeric-whole' input was invalid:
 
-##### With Bootstrap 3 styling
+**With Bootstrap 3 styling**:
+
 ``` HTML
 <div class="form-group has-error">
   <label class="control-label" for="invalid-input">Invalid Input</label>
@@ -30,7 +33,9 @@ For example, suppose a 'numeric-whole' input was invalid:
   <span class="help-block">Please enter a whole number</span>
 </div>
 ```
-##### Without Bootstrap 3 styling
+
+**Without Bootstrap 3 styling**:
+
 ``` HTML
 <label for="invalid-input">Invalid Input</label>
 <input type="text" class="numeric numeric-whole has-error" id="invalid-input">
@@ -39,32 +44,35 @@ For example, suppose a 'numeric-whole' input was invalid:
 
 The 'has-error' class is placed at different locations in the HTML and the optional error message is either appended as a `help-block` span or a `error-label` label.
 
-### autoMarkInvalidFields [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+### autoMarkInvalidFields <sub><sup>Since: [v0.1.0](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)</sup></sub>
+
 - type: `Boolean`
 - default: `true`
 
 When calling the `ritsu.validate()` method, invalid input fields will have the `has-error` class automatically applied to it or the parent form-group if using `useBootstrap3Stlying: true`. If set to false nothing will be marked and will have to be called manually using `ritsu.markInvalidFields()`
 
-### autoShowErrorMessages [<sub><sup>added in v0.1.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)
+### autoShowErrorMessages <sub><sup>Since: [v0.1.0](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)</sup></sub>
+
 - type: `Boolean`
 - default: `false`
 
 When calling the `ritsu.validate()` method, invalid input fields will have an error message automatically applied to it if set to true. By default it is set to false, meaning the `ritsu.showErrorMessages()` method will have to be called manually.
 
-### validationRules [<sub><sup>added in v0.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)
+### validationRules <sub><sup>Since: [v0.2.0](https://github.com/NYPD/ritsu.js/releases/tag/v0.2.0)</sup></sub>
+
 - type: `Array` of [`ValidationRule`](https://github.com/NYPD/ritsu.js/wiki/Types#validationrule)s
 - default: `undefined`
 
 When initializing ritsu.js you have the option of adding additional validation rules or overwriting the standard [validation rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules) provided. See the [ValidationRule type](https://github.com/NYPD/ritsu.js/wiki/Types#validationrule) section for more information.
 
-### messageCallback [<sub><sup>added in v1.2.0</sup></sub>](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)
+### messageCallback <sub><sup>Since: [v1.2.0](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)</sup></sub>
+
 - type: `function`
 - parameters: `(element, errorMessage)`
 - parameter types: `(HTML Element, String)`
 - default: `null`
 
 This is a function that is used when `ritsu.validate()` or `ritsu.showErrorMessages()` execute. When those methods execute a check will be made if a custom messageCallback was provided and if so, it will loop through all the elements associated with those calls and call the messageCallback function with each element and its associated error messege. If there is **no error** for the particular element, `null` will be returned for the errorMessage.
-
 
 ## Example Configurations
 
@@ -75,6 +83,7 @@ This is a function that is used when `ritsu.validate()` or `ritsu.showErrorMessa
 ```
 
 ### Bootstrap 3 Styling and Auto Error Messages
+
 ``` javascript
 ritsu.initialize({
   useBootstrap3Stlying: true,
@@ -83,6 +92,7 @@ ritsu.initialize({
 ```
 
 ### New validation rules
+
 ``` javascript
 
 var oddValidation = function(element) {return true};
@@ -101,6 +111,7 @@ ritsu.initialize({
 ```
 
 ### Custom Message Callback
+
 ``` javascript
 
 ritsu.initialize({

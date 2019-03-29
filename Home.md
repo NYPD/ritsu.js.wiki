@@ -2,7 +2,6 @@ A dumb and simple little HTML form validator with a few utilities.
 
 <img src="http://vignette2.wikia.nocookie.net/k-on/images/1/17/Ritsu_the_Miner.png/revision/latest?cb=20131129095925" width="550">
 
-
 ## Compatibility table
 Below is rough estimate on what browser versions ritsu can support as of now. ("Rough" because I'm not exactly 100% sure which browsers support which type of javascript functionality in ritsu.js)
 

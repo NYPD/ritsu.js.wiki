@@ -1,13 +1,15 @@
-**[Home](https://github.com/NYPD/ritsu.js/wiki)** <br>
-**[Configuration](https://github.com/NYPD/ritsu.js/wiki/Configuration)** <br>
-**[Types](https://github.com/NYPD/ritsu.js/wiki/Types)** <br>
-**[Methods](https://github.com/NYPD/ritsu.js/wiki/Methods)** <br>
+**[Home](https://github.com/NYPD/ritsu.js/wiki)**  
+**[Configuration](https://github.com/NYPD/ritsu.js/wiki/Configuration)**  
+**[Types](https://github.com/NYPD/ritsu.js/wiki/Types)**  
+**Methods**  
 
-[_Ritsu API_](https://github.com/NYPD/ritsu.js/wiki/Methods#ritsu-api)
+[_Ritsu API_](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu)
+
 - [initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize)
 - [storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeinitialformvalues)
 - [getInitialFormValue()](https://github.com/NYPD/ritsu.js/wiki/Methods#getinitialformvalue)
-- [resetIntialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#resetinitialformvalues)
+- [resetIntialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#resetinitialformvalues) <small>(Deprecated)</small>
+- [resetInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#resetinitialformvalues)
 - [isFormDirty()](https://github.com/NYPD/ritsu.js/wiki/Methods#isformdirty)
 - [validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate)
 - [markInvalidFields()](https://github.com/NYPD/ritsu.js/wiki/Methods#markinvalidfields)
@@ -16,13 +18,15 @@
 - [getErrorMessages()](https://github.com/NYPD/ritsu.js/wiki/Methods#geterrormessages)
 - [getErrorMessagesAsMap()](https://github.com/NYPD/ritsu.js/wiki/Methods#geterrormessagesasmap)
 
-[_Rules API_](https://github.com/NYPD/ritsu.js/wiki/Methods#rules-api)
+[_Rules API_](https://github.com/NYPD/ritsu.js/wiki/Methods-Rules)
+
 - [addValidationRule()](https://github.com/NYPD/ritsu.js/wiki/Methods#addvalidationrule)
 - [getRuleByRuleClass()](https://github.com/NYPD/ritsu.js/wiki/Methods#getrulebyruleclass)
 
 **[Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules)**
 
 [_Alpha Validation_](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#alpha-validation)
+
 - [Alpha Only](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#alpha-only)
 - [Zip Code](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#zip-code)
 - [Alphanumeric](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#alphanumeric)
@@ -30,6 +34,7 @@
 
 
 [_Numeric Validation_](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#numeric-validation)
+
 - [Whole Number](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#whole-number)
 - [Decimal Amount](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#decimal-amount)
 - [Full Year](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules#full-year)

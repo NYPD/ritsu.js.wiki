@@ -2,7 +2,7 @@
 
 There are various default validation rules set up in ritsu.js. All validation is done by testing the element's value against a particular validation rule.
 
-#### Adding a Rule
+**Adding a Rule**:
 
 There are two ways of adding a rule to a particular form input.
 
@@ -15,16 +15,17 @@ There are two ways of adding a rule to a particular form input.
   `numeric` is the rule type and `numeric-whole` is the rule name.
 
 2. Adding a `pattern=""` attribute to the input. e.g:
+
   ```html
   <input type="text" pattern="abc" required />
   ```
 
   Adding a pattern attribute requires no `rule-type` or `rule-name` to be added. When ristu.js runs validation on a input with a pattern attribute, the input will **only** be validated against that pattern regex. Ritsu.js will first attempt to use the pattern regex with the /u unicode flag. If the browser does not support this, ritsu will fallback to a no flag regex. See [this MDN doc](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-pattern) for more information on the pattern attribute or [this MDN doc](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) for information on the RegExp object ritsu uses internally.
 
-#### Global Rule Attributes
+**Global Rule Attributes**  
 At the moment there are 2 global rule attributes/classes that all validation rules takes into consideration:
 
-- When **NO** `required` HTML attribute is defined on a element, validation will still occur **if and only if** it has no value or an `""` (empty string).
+- When **NO** `required` HTML attribute is defined on a input element, validation will still occur **if and only if** it has a value or does not contain an `""` (empty string).
   - This means by default all input or select elements are optional unless otherwise specified by the `required` attribute
 - When a `data-error-message` HTML attribute is added to the input, the error message specified in that attibute will overwrite whatever was specified in the particular rule (if any) that validated it.
 
@@ -41,14 +42,15 @@ Examples of the global attribute/classes:
 <input class="numeric numeric-whole" type="text" data-error-message="Ya dun goofed" required/>
 ```
 
-#### Input Support
+**Input Support**:  
+
 ritsu.js supports almost any input type available including any new fancy HTML 5 inputs. If an input contains a `value` attribute, ritsu should be able to validate it with any rules specified.
 
 The only input with a `value` attribute that does not get validated is the `type="hidden"` input. Hidden input are not controlled directly by the user which in result there is no need to validate in the front-end.
 
 The `type="file"` input does get validated, but no validation class/rule gets run on it. ritsu.js only checks to see that if the input is required it should contain either a `data-simple-file-hash` or an actual file attached to it. See [.storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeinitialformvalues) for more information regarding the `data-simple-file-hash` attribute.
 
-#### Other Deets
+**Other Deets**:
 
 If an element does not contain any validation rule classes, it will still be validated when calling the [.validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate) method under a few conditions:
 
@@ -71,6 +73,7 @@ There are two different rule types: `"alpha"` and `"numeric"`. Most of the defau
 **Rule Name:**  
 `alpha-only`  
 **Optional Input Attributes:**
+
 - `data-no-space`
   - If present, this Boolean attribute indicates the input value should not have any space characters.
 
@@ -84,6 +87,7 @@ var alphaOnlyRegex = new RegExp(alphaOnlyRegexString.replace(/@/g, noSpace ? '' 
 
 alphaOnlyRegex.test(value);
 ```
+
 **Description:**  
 Any case insensitive Roman character with periods, dashes, and spaces (If allowed).  
 **Valid Values:**
@@ -120,6 +124,7 @@ Matches all Canadian or American postal codes with different formats. For USA: a
 **Rule Name:**  
 `alpha-numeric`  
 **Optional Input Attributes:**
+
 - `data-no-space`
   - If present, this Boolean attribute indicates the input value should not have any space characters.
 
@@ -131,9 +136,11 @@ var alphaNumericRegex = new RegExp(alphaNumericRegexString.replace(/@/g, noSpace
 
 alphaNumericRegex.test(value);
 ```
+
 **Description:**  
 Any case insensitive Roman character, digit, and space (If allowed).  
 **Valid Values:**
+
 - Cool
 - C00l
 - 1337sp34k
@@ -150,10 +157,12 @@ Any case insensitive Roman character, digit, and space (If allowed).
 ```javascript
 /^(\S+@\S+\.\S+)$/.test(element.value);
 ```
+
 **Description:**  
 One or more non space charater + literal `@`, + One or more non space charater + literal `.` + One or more non space charater.
 It does not check tld nor special character validity.  
 **Valid Values:**
+
 - a@a.a
 - bob@google.com
 - cool-beans@beans.com.uk
@@ -179,16 +188,19 @@ For all numeric elements, optionally specifying a `min` and `max` HTML attribute
   - If present, this Boolean attribute indicates the input value should not have any comma separators for the thousands places.
 
 **Validation Rule:**  
+
 ```javascript
 /^[-]?(([\d]{1,3}(,{1}[\d]{3})*)|[\d]+)$/.test(value);
 ```
+
 **Description:**  
 A negative or non negative number with optional thousands commas.  
-**Valid Values:**  
+**Valid Values:** 
+
 - 54
 - -54
 - -54,000
--  54000
+- 54000
 
 ### Decimal Amount
 
@@ -197,18 +209,22 @@ A negative or non negative number with optional thousands commas.
 **Rule Name:**  
 `numeric-decimal`  
 **Optional Input Attributes:**  
+
 - `data-decimal-max`
   - This attribute specifies the maximum (numeric) amount of decimal places the input value is allowed to have.
 - `data-no-thousands-separator`
   - If present, this Boolean attribute indicates the input value should not have any comma separators for the thousands places.
 
 **Validation Rule:**  
+
 ```javascript
 /^((([\\d]{1,3}(,[\\d]{3})*)?(\\.[\\d]{1,decimalPlaces})?)|[\\d]*(\\.[\\d]{1,decimalPlaces})?)$/.test(value);
 ```
+
 **Description:**  
 Taking an optional `decimalPlaces` integer (defaults to 2 if not provided), any negative or non negative number amount with optional thousands commas and optional defined / hundreds decimal place.  
 **Valid Values:**  
+
 - -54
 - 54.1
   - `data-decimal-max="1"`
@@ -229,17 +245,21 @@ Taking an optional `decimalPlaces` integer (defaults to 2 if not provided), any 
 **Rule Name:**  
 `numeric-full-year`  
 **Validation Rule:**  
+
 ```javascript
 /^(\d{4})$/.test(value);
 ```
+
 **Description:**  
 Validates to make sure it is a four digit number.  
 **Valid Values:**
+
 - 1999
 - 2010
 - 0000
 
 ### jQuery Datepicker
+
 This validation rule is only for the jQuery UI [date picker](https://jqueryui.com/datepicker/) plugin. Attempting to run this rule on a non jQuery UI [Datepicker](https://jqueryui.com/datepicker/) will result in JavaScript exceptions.
 
 **Rule Type:**  
@@ -248,16 +268,19 @@ This validation rule is only for the jQuery UI [date picker](https://jqueryui.co
 `numeric-jquery-date`  
 
 **Validation Rule:**  
+
 ```javascript
 var $element = $(element);
 var isValid = $element.datepicker('getDate') !== null;
 
 return isValid;
 ```
+
 **Description:**  
 Checks to make sure the user has selected a date from the date picker. If there is any date constraints, those should be implemented in the date picker, to appropriately show the user what they can select.  
 
 **Valid Values:**
+
 - 10/02/1990
 - 12/12/2014
 - 07/22/2020
