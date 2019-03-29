@@ -8,7 +8,7 @@
 - [initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#initialize)
 - [storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#storeinitialformvalues)
 - [getInitialFormValue()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#getinitialformvalue)
-- [resetIntialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#resetinitialformvalues) <small>(Deprecated)</small>
+- [resetIntialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#resetintialformvalues-deprecated-v123) <small>(Deprecated)</small>
 - [resetInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#resetinitialformvalues)
 - [isFormDirty()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#isformdirty)
 - [validate()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#validate)
