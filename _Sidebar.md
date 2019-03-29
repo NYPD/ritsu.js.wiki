@@ -5,23 +5,23 @@
 
 [_Ritsu API_](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu)
 
-- [initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods#initialize)
-- [storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#storeinitialformvalues)
-- [getInitialFormValue()](https://github.com/NYPD/ritsu.js/wiki/Methods#getinitialformvalue)
-- [resetIntialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#resetinitialformvalues) <small>(Deprecated)</small>
-- [resetInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#resetinitialformvalues)
-- [isFormDirty()](https://github.com/NYPD/ritsu.js/wiki/Methods#isformdirty)
-- [validate()](https://github.com/NYPD/ritsu.js/wiki/Methods#validate)
-- [markInvalidFields()](https://github.com/NYPD/ritsu.js/wiki/Methods#markinvalidfields)
-- [showErrorMessages()](https://github.com/NYPD/ritsu.js/wiki/Methods#showerrormessages)
-- [getErrorMessage()](https://github.com/NYPD/ritsu.js/wiki/Methods#geterrormessage)
-- [getErrorMessages()](https://github.com/NYPD/ritsu.js/wiki/Methods#geterrormessages)
-- [getErrorMessagesAsMap()](https://github.com/NYPD/ritsu.js/wiki/Methods#geterrormessagesasmap)
+- [initialize()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#initialize)
+- [storeInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#storeinitialformvalues)
+- [getInitialFormValue()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#getinitialformvalue)
+- [resetIntialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#resetinitialformvalues) <small>(Deprecated)</small>
+- [resetInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#resetinitialformvalues)
+- [isFormDirty()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#isformdirty)
+- [validate()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#validate)
+- [markInvalidFields()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#markinvalidfields)
+- [showErrorMessages()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#showerrormessages)
+- [getErrorMessage()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#geterrormessage)
+- [getErrorMessages()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#geterrormessages)
+- [getErrorMessagesAsMap()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#geterrormessagesasmap)
 
 [_Rules API_](https://github.com/NYPD/ritsu.js/wiki/Methods-Rules)
 
-- [addValidationRule()](https://github.com/NYPD/ritsu.js/wiki/Methods#addvalidationrule)
-- [getRuleByRuleClass()](https://github.com/NYPD/ritsu.js/wiki/Methods#getrulebyruleclass)
+- [addValidationRule()](https://github.com/NYPD/ritsu.js/wiki/Methods-Rules#addvalidationrule)
+- [getRuleByRuleClass()](https://github.com/NYPD/ritsu.js/wiki/Methods-Rules#getrulebyruleclass)
 
 **[Validation Rules](https://github.com/NYPD/ritsu.js/wiki/Validation-Rules)**
 
