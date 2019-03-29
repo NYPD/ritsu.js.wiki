@@ -16,7 +16,8 @@
 - [showErrorMessages()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#showerrormessages)
 - [getErrorMessage()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#geterrormessage)
 - [getErrorMessages()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#geterrormessages)
-- [getErrorMessagesAsMap()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#geterrormessagesasmap)
+- [getErrorMessagesAsMap()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#geterrormessagesasmap-deprecated-v140)
+- [getErrorMessagesAsObjects()](https://github.com/NYPD/ritsu.js/wiki/Methods-Ritsu#getErrorMessagesAsObjects)
 
 [_Rules API_](https://github.com/NYPD/ritsu.js/wiki/Methods-Rules)
 
