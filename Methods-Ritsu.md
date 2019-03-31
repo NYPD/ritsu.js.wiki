@@ -120,11 +120,11 @@ See [.resetInitialFormValues()](https://github.com/NYPD/ritsu.js/wiki/Methods#re
 
 > returns the `ritsu` object itself
 
-### _.resetInitialFormValues()_ <sub><sup>Since: [v1.2.0](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.0)</sup></sub>
+### _.resetInitialFormValues()_ <sub><sup>Since: [v1.2.3](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.3)</sup></sub>
 
 This signature does not accept any arguments.
 
-### _.resetInitialFormValues(ritsuSelector)_ <sub><sup>Since: [v1.2.0](https://github.com/NYPD/ritsu.js/releases)</sup></sub>
+### _.resetInitialFormValues(ritsuSelector)_ <sub><sup>Since: [v1.2.3](https://github.com/NYPD/ritsu.js/releases/tag/v1.2.3)</sup></sub>
 
 **Parameter** : ritsuSelector <br>
 **Type** : A [RitsuSelector](https://github.com/NYPD/ritsu.js/wiki/Types#ritsuselector) object <br>
