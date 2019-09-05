@@ -60,6 +60,8 @@ If an element does not contain any validation rule classes, it will still be val
 
 - **Third:** If the input element has a rule-type of `"numeric"` and has no rule-name class specified for some reason, it will validate any `min` or `max` attributes provided and that's it.
 
+- **Forth:** If the input element has a `required` and a rule-type, but has no rule-name class specified for some reason, the input will be marked invalid and a console warning will be printed.
+
 # Default Rules
 
 There are two different rule types: `"alpha"` and `"numeric"`. Most of the default rules are simple regex tests, however some can take in optional information. Check out various rules below for more information.

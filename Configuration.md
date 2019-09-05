@@ -44,6 +44,37 @@ For example, suppose a 'numeric-whole' input was invalid:
 
 The 'has-error' class is placed at different locations in the HTML and the optional error message is either appended as a `help-block` span or a `error-label` label.
 
+### useBootstrap4Stlying <sub><sup>Since: [v1.5.0](https://github.com/NYPD/ritsu.js/releases/tag/v1.5.0)</sup></sub>
+
+- type: `Boolean`
+- default: `false`
+
+Specify whether ritsu.js should add error classes and messages directly to the invalid input or to the closest bootstrap 4 form group.
+
+For example, suppose a 'numeric-whole' input was invalid:
+
+**With Bootstrap 4 styling**:
+
+``` HTML
+<div class="form-group has-error">
+  <label class="control-label" for="invalid-input">Invalid Input</label>
+  <input type="text" class="form-control numeric numeric-whole is-invalid" id="invalid-input">
+  <small class="invalid-feedback">Please enter a whole number</small>
+</div>
+```
+
+**Without Bootstrap 4 styling**:
+
+``` HTML
+<label for="invalid-input">Invalid Input</label>
+<input type="text" class="numeric numeric-whole has-error" id="invalid-input">
+<label class="error-label" for="invalid-input">Please enter a whole number</label>
+```
+
+The `<small>` element is always placed right after the input. Bootstrap 4 changed quite a bit compared to Bootstrap 3 regarding forms causing ritsu.js to not be able to re-use exisiting form helper text like in Bootstrap 3. 
+
+Bootstrap 4 also introduced support the Validation api. At the moment ritsu.js does not support this feature automatically. Custom validation handlers will need to be written.
+
 ### autoMarkInvalidFields <sub><sup>Since: [v0.1.0](https://github.com/NYPD/ritsu.js/releases/tag/v0.1.0)</sup></sub>
 
 - type: `Boolean`
