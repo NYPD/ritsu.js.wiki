@@ -2,6 +2,8 @@
 
 The rules API gives you access and control to the rules storage that is used in validation. Simply access this API by calling `ritsu.rules` in your JavaScript code.
 
+**Note:** Keep in mind rules will not run if the element is blank and NOT required. It will follow the same logic as the default ritsu rules.
+
 ## .addValidationRule()
 
 > void method.
