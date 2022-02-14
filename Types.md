@@ -9,7 +9,7 @@ A ValidationRule object is a specific ritsu.js object that is used to validate a
 - ruleClass
   - required
   - type: `String`
-  - The name identifier the rule. This identifier is what input elements should use in their `class=""` attribute to specify to run this particular rule.
+  - The name identifier of the rule. This identifier is what input elements should use in their `class=""` attribute to specify to run this particular rule.
 - validationFunction
   - required
   - type: Function (HTML Element element)
